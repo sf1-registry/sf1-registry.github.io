@@ -145,11 +145,8 @@ export default {
     instruments: "楽器",
     instrumentCount: "楽器: {count}件",
     searchInstruments: "楽器を名前かハッシュで検索",
-    referenceNote:
-      "楽器ごとに書いてあるSHA-256が、そのファイルを特定するハッシュです。「参照をコピー」で、曲に保存する1行をコピーできます。",
     copy: "参照をコピー",
     copied: "コピーしました",
-    copyFailed: "コピーできませんでした",
     download: "ダウンロード",
   },
   developers: {

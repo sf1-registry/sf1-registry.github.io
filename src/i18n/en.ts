@@ -145,11 +145,8 @@ export default {
     instruments: "Instruments",
     instrumentCount: "Instruments: {count}",
     searchInstruments: "Search instruments by name or hash",
-    referenceNote:
-      "The SHA-256 below each instrument identifies its file. “Copy reference” copies the line that a song stores for it.",
     copy: "Copy reference",
     copied: "Copied",
-    copyFailed: "Could not copy",
     download: "Download",
   },
   developers: {

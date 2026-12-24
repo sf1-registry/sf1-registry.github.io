@@ -94,10 +94,8 @@ export interface Messages {
     /** {count} is replaced */
     instrumentCount: string
     searchInstruments: string
-    referenceNote: string
     copy: string
     copied: string
-    copyFailed: string
     download: string
   }
   developers: {

@@ -388,32 +388,50 @@ font-browser h2 {
   padding: 0.6rem 1.25rem 0.6rem 0;
 }
 
-.instruments code {
-  display: block;
-  color: var(--muted);
+.reference {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+  padding: 0.3rem 0.6rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--case);
+  color: inherit;
   font-family: var(--code);
-  font-size: 0.85em;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  text-align: left;
   overflow-wrap: anywhere;
+  user-select: text;
+  cursor: pointer;
 }
 
-.instruments .hash {
-  font-size: 0.75em;
+.reference:hover {
+  background: color-mix(in srgb, var(--case), var(--ink) 10%);
+}
+
+.reference svg {
+  flex: none;
+  width: 1.1em;
+  height: 1.5em;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.5;
+}
+
+.reference.copied svg {
+  color: var(--part-3);
+  stroke-width: 2.25;
+}
+
+.instruments td {
+  vertical-align: top;
 }
 
 .instruments .actions {
   text-align: right;
   padding-right: 0;
-}
-
-.instruments button {
-  font: inherit;
-  color: var(--link);
-  background: none;
-  border: 1px solid currentcolor;
-  border-radius: 6px;
-  padding: 0.2rem 0.7rem;
-  margin-right: 1.25rem;
-  cursor: pointer;
 }
 
 /* Text pages */
@@ -632,12 +650,20 @@ h1 + .note {
     color: var(--muted);
   }
 
-  .instruments .actions {
-    padding-left: 0;
+  .instruments tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    border-top: 1px solid var(--case);
+    padding: 0.6rem 0;
   }
 
-  .instruments button {
-    margin: 0 0 0.4rem;
+  .instruments td {
+    border: 0;
+    padding: 0.2rem 0;
+  }
+
+  .instruments td:first-child {
+    grid-column: span 2;
   }
 
   .block {

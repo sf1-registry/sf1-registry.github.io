@@ -141,11 +141,8 @@ export default {
     instruments: "乐器",
     instrumentCount: "乐器：{count} 件",
     searchInstruments: "按名称或哈希值搜索乐器",
-    referenceNote:
-      "每件乐器下方的 SHA-256 用来确定它的文件。“复制引用”会复制乐曲中为它保存的那一行文本。",
     copy: "复制引用",
     copied: "已复制",
-    copyFailed: "无法复制",
     download: "下载",
   },
   developers: {

@@ -1,5 +1,5 @@
 import type { Messages } from "../i18n"
-import { element } from "./dom"
+import { element, icon } from "./dom"
 import {
   type Font,
   type FontFile,
@@ -213,7 +213,6 @@ export class FontBrowser extends HTMLElement {
       )
       body.replaceChildren(
         ...found.map((i) => {
-          const reference = `sf1:${font.id}/${i.id}@sha256:${i.sha256}`
           return element(
             "tr",
             {},
@@ -221,8 +220,7 @@ export class FontBrowser extends HTMLElement {
               "td",
               {},
               i.name,
-              element("code", {}, i.id),
-              element("code", { className: "hash" }, i.sha256),
+              this.referenceLabel(`sf1:${font.id}/${i.id}@sha256:${i.sha256}`),
             ),
             element(
               "td",
@@ -232,7 +230,6 @@ export class FontBrowser extends HTMLElement {
             element(
               "td",
               { className: "actions" },
-              this.copyButton(reference, i.name),
               element(
                 "a",
                 {
@@ -259,7 +256,6 @@ export class FontBrowser extends HTMLElement {
     }
     this.append(
       element("h2", {}, t.instruments),
-      element("p", {}, t.referenceNote),
       element(
         "div",
         { className: "search" },
@@ -298,22 +294,33 @@ export class FontBrowser extends HTMLElement {
     )
   }
 
-  private copyButton(reference: string, name: string) {
-    const { copy, copied, copyFailed } = this.texts
+  /** Copies itself when clicked, and shows a check mark for a moment. */
+  private referenceLabel(reference: string) {
+    const { copy, copied } = this.texts
+    const text = element("span", {}, reference)
     const button = element(
       "button",
-      { type: "button", title: reference, ariaLabel: `${copy}: ${name}` },
-      copy,
+      { type: "button", className: "reference", title: copy },
+      icon("copy"),
+      text,
     )
+    let timer: number | undefined
+    const show = (isCopied: boolean) => {
+      button.classList.toggle("copied", isCopied)
+      button.title = isCopied ? copied : copy
+      button.firstElementChild?.replaceWith(icon(isCopied ? "check" : "copy"))
+    }
     button.onclick = async () => {
-      const isCopied = await navigator.clipboard.writeText(reference).then(
-        () => true,
-        () => false,
-      )
-      button.textContent = isCopied ? copied : copyFailed
-      setTimeout(() => {
-        button.textContent = copy
-      }, 2000)
+      try {
+        await navigator.clipboard.writeText(reference)
+      } catch {
+        // Without permission, people can still copy the selected text
+        getSelection()?.selectAllChildren(text)
+        return
+      }
+      show(true)
+      clearTimeout(timer)
+      timer = window.setTimeout(() => show(false), 2000)
     }
     return button
   }
