@@ -190,7 +190,7 @@ export class FontBrowser extends HTMLElement {
       [t.submitter, file.owner],
       [t.date, this.date(file)],
       [t.packageVersion, `@sf1/soundfonts@${file.packageVersion}`],
-      [t.sourceHash, this.copyLabel("", file.sourceSha256, t.copyHash)],
+      [t.sourceHash, this.copyLabel(file.sourceSha256, t.copyHash)],
     ]
     if (file.edition) facts.splice(1, 0, [t.edition, file.edition])
 
@@ -215,9 +215,9 @@ export class FontBrowser extends HTMLElement {
               {},
               i.name,
               this.copyLabel(
-                `sf1:${font.id}/${i.id}@sha256:`,
-                i.sha256,
+                `sf1:${font.id}/${i.id}@sha256:${i.sha256}`,
                 t.copy,
+                `sf1:${font.id}/${i.id}@sha256:${shortHash(i.sha256)}`,
               ),
             ),
             element(
@@ -290,10 +290,10 @@ export class FontBrowser extends HTMLElement {
     )
   }
 
-  /** Shows a short hash. Copies the whole one when clicked, and shows a check mark for a moment. */
-  private copyLabel(prefix: string, hash: string, title: string) {
+  /** Copies the value when clicked, and shows a check mark for a moment. */
+  private copyLabel(value: string, title: string, shown = value) {
     const { copied } = this.texts
-    const text = element("span", {}, `${prefix}${shortHash(hash)}…`)
+    const text = element("span", {}, shown)
     const button = element(
       "button",
       { type: "button", className: "reference", title },
@@ -308,10 +308,10 @@ export class FontBrowser extends HTMLElement {
     }
     button.onclick = async () => {
       try {
-        await navigator.clipboard.writeText(prefix + hash)
+        await navigator.clipboard.writeText(value)
       } catch {
         // Without permission, people can still copy the selected text
-        text.textContent = prefix + hash
+        text.textContent = value
         getSelection()?.selectAllChildren(text)
         return
       }
