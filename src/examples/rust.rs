@@ -5,7 +5,7 @@ use std::io::Cursor;
 use oxisynth::{MidiEvent, SoundFont, Synth};
 
 const URL: &str =
-    "https://cdn.jsdelivr.net/npm/@sf1/soundfonts@1.2.0/instruments/acoustic-piano.sf3";
+    "https://cdn.jsdelivr.net/npm/@sf1/soundfonts@1.3.0/instruments/acoustic-piano.sf3";
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let file = ureq::get(URL).call()?.body_mut().read_to_vec()?;

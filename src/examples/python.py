@@ -4,7 +4,7 @@ from urllib.request import urlopen
 
 import tinysoundfont
 
-URL = "https://cdn.jsdelivr.net/npm/@sf1/soundfonts@1.2.0/instruments/acoustic-piano.sf3"
+URL = "https://cdn.jsdelivr.net/npm/@sf1/soundfonts@1.3.0/instruments/acoustic-piano.sf3"
 
 synth = tinysoundfont.Synth()
 piano = synth.sfload(urlopen(URL).read())

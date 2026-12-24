@@ -1,4 +1,4 @@
-// First: curl -O https://cdn.jsdelivr.net/npm/@sf1/soundfonts@1.2.0/instruments/acoustic-piano.sf3
+// First: curl -O https://cdn.jsdelivr.net/npm/@sf1/soundfonts@1.3.0/instruments/acoustic-piano.sf3
 // Build: cc piano.c $(pkg-config --cflags --libs fluidsynth)
 #include <fluidsynth.h>
 #include <unistd.h>

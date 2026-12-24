@@ -4,7 +4,7 @@ import { WorkletSynthesizer } from "spessasynth_lib"
 import processorUrl from "spessasynth_lib/dist/spessasynth_processor.min.js?url"
 
 const url =
-  "https://cdn.jsdelivr.net/npm/@sf1/soundfonts@1.2.0/instruments/acoustic-piano.sf3"
+  "https://cdn.jsdelivr.net/npm/@sf1/soundfonts@1.3.0/instruments/acoustic-piano.sf3"
 
 document.querySelector("button").onclick = async () => {
   const context = new AudioContext()
