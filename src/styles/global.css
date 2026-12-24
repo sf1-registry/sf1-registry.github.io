@@ -432,9 +432,20 @@ font-browser h2 {
 
 .play[data-state="loading"] .ring {
   display: block;
-  /* The start of the line shows at once, so that a slow file looks alive */
-  stroke-dasharray: max(var(--progress), 0.06) 1;
+  stroke-dasharray: var(--progress) 1;
   transition: stroke-dasharray 0.15s linear;
+}
+
+/* No data yet: the server can take seconds to find a file that few people use */
+.play .ring.waiting {
+  stroke-dasharray: 0.25 1;
+  animation: turn 0.9s linear infinite;
+}
+
+@keyframes turn {
+  to {
+    rotate: 270deg;
+  }
 }
 
 .play.failed {
