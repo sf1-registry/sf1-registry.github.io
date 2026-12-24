@@ -1,6 +1,6 @@
 ---
 
-title: ソフトからsf1を使う
+title: 開発者向け
 description: JavaScript、Python、Rust、C、C++でsf1の楽器を読み込む例と、おすすめのライブラリです。
 ---
 

@@ -8,7 +8,7 @@ sf1 注册表把 SoundFont 按音色拆分成小文件，并发布到 npm。jsDe
 
 ## 查找音色
 
-在 [SoundFont 列表](/zh/soundfonts/)中可以搜索注册表里的 SoundFont 和其中的音色。[使用方法](/zh/usage/)中有多种编程语言的示例。
+在 [SoundFont 列表](/zh/soundfonts/)中可以搜索注册表里的 SoundFont 和其中的音色。[开发者页面](/zh/developers/)中有多种编程语言的示例。
 
 每个音色在注册表中有两个文件：
 

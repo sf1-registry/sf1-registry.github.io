@@ -10,7 +10,6 @@ description: 其他语言的库，以及它们能读取的格式。
 | ------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
 | Dart、Flutter | [soundfont_kit](https://pub.dev/packages/soundfont_kit)  | 根据其文档，可以读取 SF2 和 SF3。我们没有试过。                                                         |
 | C#            | [MeltySynth](https://github.com/sinshu/meltysynth)       | 仅支持 SF2，读取 SF3 会报错。                                                                           |
-| Rust          | [RustySynth](https://github.com/sinshu/rustysynth)       | 仅支持 SF2，读取 SF3 会报错。                                                                           |
 | Go            | [go-meltysynth](https://github.com/sinshu/go-meltysynth) | 仅支持 SF2。打开 SF3 时不会报错，但无法解码其中的采样。                                                 |
 | Swift         | AVAudioUnitSampler                                       | 适用于 SF2。Apple 把 SF3 支持视为[对未来版本的建议](https://developer.apple.com/forums/thread/829733)。 |
 

@@ -1,6 +1,6 @@
 ---
 
-title: 在软件中使用 sf1
+title: 面向开发者
 description: 在 JavaScript、Python、Rust、C 和 C++ 中加载 sf1 乐器的示例，以及推荐的库。
 ---
 

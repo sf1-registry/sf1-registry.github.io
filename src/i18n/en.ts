@@ -6,7 +6,7 @@ export default {
   nav: {
     home: "sf1",
     soundfonts: "SoundFonts",
-    usage: "Usage",
+    developers: "Developers",
     protocol: "Protocol",
     registry: "Registry",
     apps: "Apps",
@@ -95,7 +95,7 @@ export default {
         title: "Write software",
         text: "Load an instrument in JavaScript, Python, Rust or C.",
         link: "See the examples",
-        page: "usage",
+        page: "developers",
       },
       {
         title: "Share a SoundFont",
@@ -130,6 +130,7 @@ export default {
     official: "Official",
     officialNote: "Maintainers found this file to be what its name says.",
     id: "Name in sf1",
+    sourceHash: "SHA-256 of the original SoundFont",
     edition: "Edition",
     author: "Author",
     license: "License",
@@ -143,26 +144,39 @@ export default {
     files: "Files under this name",
     instruments: "Instruments",
     instrumentCount: "Instruments: {count}",
-    searchInstruments: "Search instruments",
+    searchInstruments: "Search instruments by name or hash",
     referenceNote:
-      "“Copy reference” copies the line that a song stores for this instrument.",
+      "The SHA-256 below each instrument identifies its file. “Copy reference” copies the line that a song stores for it.",
     copy: "Copy reference",
     copied: "Copied",
     copyFailed: "Could not copy",
     download: "Download",
   },
-  usage: {
-    javascript:
-      "spessasynth_lib plays SoundFonts in the browser with Web Audio. Its sister library spessasynth_core does the same without a browser, for example in Node.js.",
-    python:
-      "TinySoundFont plays on the speakers, or gives you the samples with generate().",
-    rust: "OxiSynth is written in Rust only. It reads SF3 files if you turn on its sf3 feature. This example writes a WAV file.",
-    c: "FluidSynth is a widely used SoundFont synthesizer, and has bindings for many other languages. This works the same in C++.",
-    notYet:
-      "The registry has no SoundFonts yet, so the addresses in the examples do not work today. They show how it will be.",
-    lookupTitle: "Finding the file of a reference",
-    lookup:
-      "The registry has a small JSON file for each first two digits of a hash. This example is in JavaScript, but any language can do the same with HTTPS and JSON.",
+  developers: {
+    overview: "Overview",
+    topics: {
+      javascript: "JavaScript",
+      python: "Python",
+      rust: "Rust",
+      c: "C, C++",
+      "other-languages": "Other languages",
+      lookup: "Find a file by hash",
+    },
+    texts: {
+      javascript:
+        "spessasynth_lib plays SoundFonts in the browser with Web Audio. Its sister library spessasynth_core does the same without a browser, for example in Node.js.",
+      python:
+        "TinySoundFont plays on the speakers, or gives you the samples with generate().",
+      rust: "OxiSynth is written in Rust only. It reads SF3 files if you turn on its sf3 feature. This example writes a WAV file. RustySynth is another library, but it refuses SF3 files.",
+      c: "FluidSynth is a widely used SoundFont synthesizer, and has bindings for many other languages. This works the same in C++.",
+      lookup:
+        "The registry has a small JSON file for each first two digits of a hash. This example is in JavaScript, but any language can do the same with HTTPS and JSON.",
+    },
+    library: "Recommended library",
+    librariesTitle: "Recommended libraries",
+    instrumentsTitle: "See what a SoundFont contains",
+    instruments:
+      "Every SoundFont in the registry is also a JavaScript module that lists its instruments, with their hashes and addresses.",
   },
   apps: {
     empty: "No app is listed yet",

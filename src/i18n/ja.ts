@@ -6,7 +6,7 @@ export default {
   nav: {
     home: "sf1",
     soundfonts: "SoundFont一覧",
-    usage: "使い方",
+    developers: "開発者向け",
     protocol: "プロトコル",
     registry: "レジストリ",
     apps: "対応アプリ",
@@ -95,7 +95,7 @@ export default {
         title: "ソフトを作る",
         text: "JavaScript、Python、Rust、Cで楽器を読み込む例があります。",
         link: "使い方を見る",
-        page: "usage",
+        page: "developers",
       },
       {
         title: "SoundFontを公開する",
@@ -130,6 +130,7 @@ export default {
     official: "公式",
     officialNote: "名前どおりのファイルだと、メンテナーが確かめています。",
     id: "sf1での名前",
+    sourceHash: "元のSoundFontのSHA-256",
     edition: "版",
     author: "作者",
     license: "ライセンス",
@@ -143,25 +144,39 @@ export default {
     files: "この名前のファイル",
     instruments: "楽器",
     instrumentCount: "楽器: {count}件",
-    searchInstruments: "楽器を検索",
-    referenceNote: "「参照をコピー」で、曲に保存する1行をコピーできます。",
+    searchInstruments: "楽器を名前かハッシュで検索",
+    referenceNote:
+      "楽器ごとに書いてあるSHA-256が、そのファイルを特定するハッシュです。「参照をコピー」で、曲に保存する1行をコピーできます。",
     copy: "参照をコピー",
     copied: "コピーしました",
     copyFailed: "コピーできませんでした",
     download: "ダウンロード",
   },
-  usage: {
-    javascript:
-      "spessasynth_libは、ブラウザのWeb AudioでSoundFontを鳴らすライブラリです。Node.jsなどブラウザの外では、姉妹ライブラリのspessasynth_coreが使えます。",
-    python:
-      "TinySoundFontは、スピーカーで鳴らすことも、generate()で波形を受け取ることもできます。",
-    rust: "OxiSynthはRustだけで書かれています。SF3を読むには、sf3機能を有効にします。この例はWAVファイルを書き出します。",
-    c: "FluidSynthは、広く使われているSoundFontシンセサイザーで、ほかの多くの言語からも使えます。C++でも同じように書けます。",
-    notYet:
-      "レジストリにはまだSoundFontがないので、例のアドレスは今は使えません。公開後の使い方を示しています。",
-    lookupTitle: "参照からファイルを探す",
-    lookup:
-      "レジストリには、ハッシュの先頭2桁ごとに小さなJSONファイルがあります。例はJavaScriptですが、HTTPSとJSONを扱える言語なら同じことができます。",
+  developers: {
+    overview: "はじめに",
+    topics: {
+      javascript: "JavaScript",
+      python: "Python",
+      rust: "Rust",
+      c: "C, C++",
+      "other-languages": "そのほかの言語",
+      lookup: "ハッシュからファイルを探す",
+    },
+    texts: {
+      javascript:
+        "spessasynth_libは、ブラウザのWeb AudioでSoundFontを鳴らすライブラリです。Node.jsなどブラウザの外では、姉妹ライブラリのspessasynth_coreが使えます。",
+      python:
+        "TinySoundFontは、スピーカーで鳴らすことも、generate()で波形を受け取ることもできます。",
+      rust: "OxiSynthはRustだけで書かれています。SF3を読むには、sf3機能を有効にします。この例はWAVファイルを書き出します。RustySynthというライブラリもありますが、SF3はエラーになります。",
+      c: "FluidSynthは、広く使われているSoundFontシンセサイザーで、ほかの多くの言語からも使えます。C++でも同じように書けます。",
+      lookup:
+        "レジストリには、ハッシュの先頭2桁ごとに小さなJSONファイルがあります。例はJavaScriptですが、HTTPSとJSONを扱える言語なら同じことができます。",
+    },
+    library: "推奨ライブラリ",
+    librariesTitle: "推奨ライブラリ",
+    instrumentsTitle: "SoundFontの中身を調べる",
+    instruments:
+      "レジストリのSoundFontは、それぞれJavaScriptのモジュールにもなっていて、中の楽器とそのハッシュ、アドレスが分かります。",
   },
   apps: {
     empty: "掲載中のアプリはまだありません",

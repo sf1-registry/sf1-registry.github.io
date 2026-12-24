@@ -9,12 +9,23 @@ export type Locale = (typeof locales)[number]
 export const pageIds = [
   "home",
   "soundfonts",
-  "usage",
+  "developers",
   "protocol",
   "registry",
   "apps",
 ] as const
 export type PageId = (typeof pageIds)[number]
+
+/** Pages below the one for developers */
+export const topicIds = [
+  "javascript",
+  "python",
+  "rust",
+  "c",
+  "other-languages",
+  "lookup",
+] as const
+export type TopicId = (typeof topicIds)[number]
 
 export interface Messages {
   /** The name of the language in itself */
@@ -68,6 +79,7 @@ export interface Messages {
     official: string
     officialNote: string
     id: string
+    sourceHash: string
     edition: string
     author: string
     license: string
@@ -88,16 +100,16 @@ export interface Messages {
     copyFailed: string
     download: string
   }
-  usage: Record<
-    | "javascript"
-    | "python"
-    | "rust"
-    | "c"
-    | "lookupTitle"
-    | "notYet"
-    | "lookup",
-    string
-  >
+  developers: {
+    overview: string
+    topics: Record<TopicId, string>
+    /** Not for pages that have a Markdown file */
+    texts: Partial<Record<TopicId, string>>
+    library: string
+    librariesTitle: string
+    instrumentsTitle: string
+    instruments: string
+  }
   apps: {
     empty: string
     emptyText: string
@@ -110,7 +122,12 @@ export interface Messages {
 
 export const messages: Record<Locale, Messages> = { en, ja, zh }
 
-export function pagePath(locale: Locale, page: PageId): string {
+export function pagePath(
+  locale: Locale,
+  page: PageId,
+  topic?: TopicId,
+): string {
   const prefix = locale === "en" ? "/" : `/${locale}/`
-  return page === "home" ? prefix : `${prefix}${page}/`
+  if (page === "home") return prefix
+  return topic ? `${prefix}${page}/${topic}/` : `${prefix}${page}/`
 }

@@ -196,6 +196,7 @@ export class FontBrowser extends HTMLElement {
       [t.submitter, file.owner],
       [t.date, this.date(file)],
       [t.packageVersion, `@sf1/soundfonts@${file.packageVersion}`],
+      [t.sourceHash, file.sourceSha256],
     ]
     if (file.edition) facts.splice(1, 0, [t.edition, file.edition])
 
@@ -204,7 +205,7 @@ export class FontBrowser extends HTMLElement {
     const body = element("tbody")
     const update = () => {
       const found = instruments.filter((i) =>
-        matches(input.value.trim(), [i.id, i.name]),
+        matches(input.value.trim(), [i.id, i.name, i.sha256]),
       )
       count.textContent = t.instrumentCount.replace(
         "{count}",
@@ -216,7 +217,13 @@ export class FontBrowser extends HTMLElement {
           return element(
             "tr",
             {},
-            element("td", {}, i.name, element("code", {}, i.id)),
+            element(
+              "td",
+              {},
+              i.name,
+              element("code", {}, i.id),
+              element("code", { className: "hash" }, i.sha256),
+            ),
             element(
               "td",
               {},

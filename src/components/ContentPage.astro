@@ -4,11 +4,10 @@ import { type Locale, messages } from "../i18n"
 import Layout from "../layouts/Layout.astro"
 import { newAppUrl } from "../site"
 import AppList from "./AppList.astro"
-import Examples from "./Examples.astro"
 
 interface Props {
   locale: Locale
-  page: "usage" | "protocol" | "registry" | "apps"
+  page: "protocol" | "registry" | "apps"
 }
 
 const { locale, page } = Astro.props
@@ -27,7 +26,6 @@ const { title, description } = entry.data
   <h1>{title}</h1>
   {page === "apps" && <AppList locale={locale} />}
   <div class="prose"><Content /></div>
-  {page === "usage" && <Examples locale={locale} />}
   {
     page === "apps" && (
       <p>

@@ -8,7 +8,7 @@ sf1のレジストリは、SoundFontを音色ごとの小さなファイルに�
 
 ## 音色を探す
 
-[SoundFont一覧](/ja/soundfonts/)で、レジストリのSoundFontと中の音色を検索できます。プログラムから使う例は[使い方](/ja/usage/)にあります。
+[SoundFont一覧](/ja/soundfonts/)で、レジストリのSoundFontと中の音色を検索できます。プログラムから使う例は[開発者向けページ](/ja/developers/)にあります。
 
 レジストリには、音色ごとに2つのファイルがあります。
 

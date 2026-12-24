@@ -8,7 +8,7 @@ The sf1 registry splits SoundFonts into one small file per instrument and publis
 
 ## Finding an instrument
 
-[All SoundFonts](/soundfonts/) in the registry can be searched here, with the instruments in each one. [Usage](/usage/) has examples for several programming languages.
+[All SoundFonts](/soundfonts/) in the registry can be searched here, with the instruments in each one. The [developer pages](/developers/) have examples for several programming languages.
 
 For each instrument, the registry has two files:
 

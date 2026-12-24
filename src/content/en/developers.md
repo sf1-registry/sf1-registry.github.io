@@ -1,6 +1,6 @@
 ---
 
-title: Using sf1 in your software
+title: For developers
 description: Examples and recommended libraries to load sf1 instruments in JavaScript, Python, Rust, C and C++.
 ---
 

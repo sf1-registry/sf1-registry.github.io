@@ -6,7 +6,7 @@ export default {
   nav: {
     home: "sf1",
     soundfonts: "SoundFont 列表",
-    usage: "使用方法",
+    developers: "开发者",
     protocol: "协议",
     registry: "注册表",
     apps: "支持的应用",
@@ -93,7 +93,7 @@ export default {
         title: "开发软件",
         text: "提供用 JavaScript、Python、Rust 和 C 加载乐器的示例。",
         link: "查看示例",
-        page: "usage",
+        page: "developers",
       },
       {
         title: "分享 SoundFont",
@@ -126,6 +126,7 @@ export default {
     official: "官方",
     officialNote: "维护者已确认这个文件与名称相符。",
     id: "在 sf1 中的名称",
+    sourceHash: "原始 SoundFont 的 SHA-256",
     edition: "版本",
     author: "作者",
     license: "许可证",
@@ -139,25 +140,39 @@ export default {
     files: "这个名称下的文件",
     instruments: "乐器",
     instrumentCount: "乐器：{count} 件",
-    searchInstruments: "搜索乐器",
-    referenceNote: "“复制引用”会复制乐曲中为这件乐器保存的那一行文本。",
+    searchInstruments: "按名称或哈希值搜索乐器",
+    referenceNote:
+      "每件乐器下方的 SHA-256 用来确定它的文件。“复制引用”会复制乐曲中为它保存的那一行文本。",
     copy: "复制引用",
     copied: "已复制",
     copyFailed: "无法复制",
     download: "下载",
   },
-  usage: {
-    javascript:
-      "spessasynth_lib 使用 Web Audio 在浏览器中播放 SoundFont。在 Node.js 等浏览器以外的环境中，可以使用同系列的 spessasynth_core。",
-    python:
-      "TinySoundFont 可以直接通过扬声器播放，也可以用 generate() 获取波形数据。",
-    rust: "OxiSynth 完全用 Rust 编写。要读取 SF3 文件，需要启用它的 sf3 功能。这个示例会生成一个 WAV 文件。",
-    c: "FluidSynth 是广泛使用的 SoundFont 合成器，许多其他语言也有它的绑定。在 C++ 中用法相同。",
-    notYet:
-      "注册表中还没有 SoundFont，因此示例中的地址目前无法使用。它们展示的是开放之后的用法。",
-    lookupTitle: "根据引用查找文件",
-    lookup:
-      "注册表按照哈希值的前两位分成多个小的 JSON 文件。示例使用 JavaScript，任何能处理 HTTPS 和 JSON 的语言都可以这样做。",
+  developers: {
+    overview: "概览",
+    topics: {
+      javascript: "JavaScript",
+      python: "Python",
+      rust: "Rust",
+      c: "C, C++",
+      "other-languages": "其他语言",
+      lookup: "根据哈希值查找文件",
+    },
+    texts: {
+      javascript:
+        "spessasynth_lib 使用 Web Audio 在浏览器中播放 SoundFont。在 Node.js 等浏览器以外的环境中，可以使用同系列的 spessasynth_core。",
+      python:
+        "TinySoundFont 可以直接通过扬声器播放，也可以用 generate() 获取波形数据。",
+      rust: "OxiSynth 完全用 Rust 编写。要读取 SF3 文件，需要启用它的 sf3 功能。这个示例会生成一个 WAV 文件。RustySynth 也是一个可选的库，但读取 SF3 会报错。",
+      c: "FluidSynth 是广泛使用的 SoundFont 合成器，许多其他语言也有它的绑定。在 C++ 中用法相同。",
+      lookup:
+        "注册表按照哈希值的前两位分成多个小的 JSON 文件。示例使用 JavaScript，任何能处理 HTTPS 和 JSON 的语言都可以这样做。",
+    },
+    library: "推荐的库",
+    librariesTitle: "推荐的库",
+    instrumentsTitle: "查看 SoundFont 的内容",
+    instruments:
+      "注册表中的每个 SoundFont 同时也是一个 JavaScript 模块，列出其中的乐器以及它们的哈希值和地址。",
   },
   apps: {
     empty: "目前还没有收录应用",
