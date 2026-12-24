@@ -458,6 +458,10 @@ h1 + .note {
   overflow-wrap: anywhere;
 }
 
+.prose a {
+  overflow-wrap: anywhere;
+}
+
 .prose pre {
   background: var(--case);
   border-radius: 6px;

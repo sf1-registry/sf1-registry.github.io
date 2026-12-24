@@ -155,6 +155,7 @@ export default {
       rust: "Rust",
       c: "C, C++",
       "other-languages": "Other languages",
+      "registry-api": "Registry API",
       lookup: "Find a file by hash",
     },
     texts: {
