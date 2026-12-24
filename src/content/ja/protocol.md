@@ -9,8 +9,8 @@ sf1の参照は、曲で使った楽器を示す1行のテキストです。こ�
 ## 参照の書き方
 
 ```
-sf1:fluidr3/harp@sha256:e2f6e243…0f3d
-sf1:@sha256:e2f6e243…0f3d?title=Harp&font=FluidR3_GM
+sf1:fluidr3/harp@sha256:e2f6e24…
+sf1:@sha256:e2f6e24…?title=Harp&font=FluidR3_GM
 ```
 
 どちらもFluid R3のハープです。1行目は、レジストリにある楽器の書き方です。2行目は、手元のSoundFontを自分で分けたときの書き方です。ここではハッシュを省略していますが、実際には64桁をすべて書きます。
@@ -32,7 +32,7 @@ sf1:@sha256:e2f6e243…0f3d?title=Harp&font=FluidR3_GM
 参照をテキストイベント(`FF 01`)に書きます。後ろに空白を1つ入れて、MIDIチャンネルを1から16で付けます。
 
 ```
-sf1:fluidr3/harp@sha256:e2f6e243…0f3d channel=1
+sf1:fluidr3/harp@sha256:e2f6e24… channel=1
 ```
 
 - イベントはトラックの先頭に置きます。

@@ -182,7 +182,7 @@ export class FontBrowser extends HTMLElement {
     const heading = document.querySelector("h1")
     if (heading) heading.textContent = font.name
 
-    const facts: [string, string][] = [
+    const facts: [string, string | Node][] = [
       [t.id, font.id],
       [t.author, font.author],
       [t.license, font.license],
@@ -190,7 +190,7 @@ export class FontBrowser extends HTMLElement {
       [t.submitter, file.owner],
       [t.date, this.date(file)],
       [t.packageVersion, `@sf1/soundfonts@${file.packageVersion}`],
-      [t.sourceHash, file.sourceSha256],
+      [t.sourceHash, this.copyLabel("", file.sourceSha256, t.copyHash)],
     ]
     if (file.edition) facts.splice(1, 0, [t.edition, file.edition])
 
@@ -214,7 +214,11 @@ export class FontBrowser extends HTMLElement {
               "td",
               {},
               i.name,
-              this.referenceLabel(`sf1:${font.id}/${i.id}@sha256:${i.sha256}`),
+              this.copyLabel(
+                `sf1:${font.id}/${i.id}@sha256:`,
+                i.sha256,
+                t.copy,
+              ),
             ),
             element(
               "td",
@@ -266,7 +270,7 @@ export class FontBrowser extends HTMLElement {
       {},
       ...font.files.toReversed().map((file) => {
         const label = [
-          file.edition ?? file.sourceSha256.slice(0, 12),
+          file.edition ?? shortHash(file.sourceSha256),
           this.date(file),
         ].join(", ")
         return element(
@@ -286,27 +290,28 @@ export class FontBrowser extends HTMLElement {
     )
   }
 
-  /** Copies itself when clicked, and shows a check mark for a moment. */
-  private referenceLabel(reference: string) {
-    const { copy, copied } = this.texts
-    const text = element("span", {}, reference)
+  /** Shows a short hash. Copies the whole one when clicked, and shows a check mark for a moment. */
+  private copyLabel(prefix: string, hash: string, title: string) {
+    const { copied } = this.texts
+    const text = element("span", {}, `${prefix}${shortHash(hash)}…`)
     const button = element(
       "button",
-      { type: "button", className: "reference", title: copy },
+      { type: "button", className: "reference", title },
       icon("copy"),
       text,
     )
     let timer: number | undefined
     const show = (isCopied: boolean) => {
       button.classList.toggle("copied", isCopied)
-      button.title = isCopied ? copied : copy
+      button.title = isCopied ? copied : title
       button.firstElementChild?.replaceWith(icon(isCopied ? "check" : "copy"))
     }
     button.onclick = async () => {
       try {
-        await navigator.clipboard.writeText(reference)
+        await navigator.clipboard.writeText(prefix + hash)
       } catch {
         // Without permission, people can still copy the selected text
+        text.textContent = prefix + hash
         getSelection()?.selectAllChildren(text)
         return
       }
@@ -317,7 +322,7 @@ export class FontBrowser extends HTMLElement {
     return button
   }
 
-  private facts(entries: readonly (readonly [string, string])[]) {
+  private facts(entries: readonly (readonly [string, string | Node])[]) {
     return element(
       "dl",
       { className: "facts" },
@@ -348,6 +353,11 @@ export class FontBrowser extends HTMLElement {
       dateStyle: "medium",
     })
   }
+}
+
+/** As many digits as Git shows */
+function shortHash(hash: string) {
+  return hash.slice(0, 7)
 }
 
 customElements.define("font-browser", FontBrowser)

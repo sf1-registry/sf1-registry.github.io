@@ -93,6 +93,7 @@ export interface Messages {
     instrumentCount: string
     searchInstruments: string
     copy: string
+    copyHash: string
     copied: string
     download: string
   }

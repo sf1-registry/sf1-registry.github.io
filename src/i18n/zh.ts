@@ -18,10 +18,10 @@ export default {
   siteSource: "本网站的 GitHub 仓库",
   registrySource: "注册表的 GitHub 仓库",
   home: {
-    title: "sf1：把 SoundFont 拆成一件件乐器",
+    title: "sf1: SoundFonts, one file per instrument",
     description:
       "sf1 把 SoundFont 拆分成每件乐器一个文件，并让 MIDI 文件能够记录使用了哪些乐器。",
-    headline: "把 SoundFont 拆成一件件乐器",
+    headline: "SoundFonts, one file per instrument",
     lead: "大多数 SoundFont 把几百件乐器装在一个文件里。sf1 把它拆分成每件乐器一个文件，并让 MIDI 文件能够记录使用了哪些乐器。即使钢琴和鼓来自不同的 SoundFont，以后也能找到同样的文件。",
     differencesTitle: "与普通 SoundFont 的区别",
     differencesIntro:
@@ -70,7 +70,7 @@ export default {
         text: "SoundFont 和乐器的名称，可以用来搜索或询问别人。",
       },
       {
-        code: "@sha256:e2f6e243…0f3d",
+        code: "@sha256:e2f6e24…",
         name: "哈希值",
         text: "应用用它检查找到的文件与乐曲使用的文件是否相同。",
       },
@@ -139,6 +139,7 @@ export default {
     instrumentCount: "乐器：{count} 件",
     searchInstruments: "按名称或哈希值搜索乐器",
     copy: "复制引用",
+    copyHash: "复制哈希值",
     copied: "已复制",
     download: "下载",
   },

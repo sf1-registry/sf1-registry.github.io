@@ -18,10 +18,10 @@ export default {
   siteSource: "このサイトのGitHub",
   registrySource: "レジストリのGitHub",
   home: {
-    title: "sf1: SoundFontを、楽器ひとつずつ",
+    title: "sf1: SoundFonts, one file per instrument",
     description:
       "sf1はSoundFontを楽器ごとのファイルに分け、どの楽器を使ったかをMIDIファイルに記録できるようにします。",
-    headline: "SoundFontを、楽器ひとつずつ",
+    headline: "SoundFonts, one file per instrument",
     lead: "SoundFontの多くは、何百もの楽器を1つのファイルにまとめたものです。sf1はこれを楽器ごとのファイルに分け、どの楽器を使ったかをMIDIファイルに記録できるようにします。ピアノとドラムに別々のSoundFontを使った曲でも、あとから同じファイルを探せます。",
     differencesTitle: "普通のSoundFontとの違い",
     differencesIntro:
@@ -71,7 +71,7 @@ export default {
         text: "SoundFontと楽器の名前です。検索したり、人に聞いたりするときに使えます。",
       },
       {
-        code: "@sha256:e2f6e243…0f3d",
+        code: "@sha256:e2f6e24…",
         name: "ハッシュ",
         text: "見つけたファイルが曲で使ったものと同じかどうかを、アプリが確かめるのに使います。",
       },
@@ -143,6 +143,7 @@ export default {
     instrumentCount: "楽器: {count}件",
     searchInstruments: "楽器を名前かハッシュで検索",
     copy: "参照をコピー",
+    copyHash: "ハッシュをコピー",
     copied: "コピーしました",
     download: "ダウンロード",
   },

@@ -9,8 +9,8 @@ sf1 引用是一行文本，说明乐曲使用了哪件乐器。本页只介绍�
 ## 引用的写法
 
 ```
-sf1:fluidr3/harp@sha256:e2f6e243…0f3d
-sf1:@sha256:e2f6e243…0f3d?title=Harp&font=FluidR3_GM
+sf1:fluidr3/harp@sha256:e2f6e24…
+sf1:@sha256:e2f6e24…?title=Harp&font=FluidR3_GM
 ```
 
 两行都表示 Fluid R3 的竖琴。第一行用于注册表中的乐器，第二行用于你在自己电脑上拆分的 SoundFont。这里省略了部分哈希值，实际使用时要写出全部 64 位。
@@ -32,7 +32,7 @@ sf1:@sha256:e2f6e243…0f3d?title=Harp&font=FluidR3_GM
 把引用写成文本事件（`FF 01`），后面加一个空格和 1 到 16 的 MIDI 通道：
 
 ```
-sf1:fluidr3/harp@sha256:e2f6e243…0f3d channel=1
+sf1:fluidr3/harp@sha256:e2f6e24… channel=1
 ```
 
 - 把事件放在音轨的开头。

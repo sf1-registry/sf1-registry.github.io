@@ -9,8 +9,8 @@ An sf1 reference is one line of text that says which instrument a song uses. Thi
 ## The reference
 
 ```
-sf1:fluidr3/harp@sha256:e2f6e243…0f3d
-sf1:@sha256:e2f6e243…0f3d?title=Harp&font=FluidR3_GM
+sf1:fluidr3/harp@sha256:e2f6e24…
+sf1:@sha256:e2f6e24…?title=Harp&font=FluidR3_GM
 ```
 
 Both lines mean the harp of Fluid R3. The first is for an instrument in a registry. The second is for a SoundFont that you split on your own computer. The hash is shortened here. A real reference has all 64 digits.
@@ -32,7 +32,7 @@ If a reference does not match the grammar, reject it and do not try to repair it
 Write the reference as a text event (`FF 01`). Add a space and the MIDI channel, from 1 to 16:
 
 ```
-sf1:fluidr3/harp@sha256:e2f6e243…0f3d channel=1
+sf1:fluidr3/harp@sha256:e2f6e24… channel=1
 ```
 
 - Put the event at the start of the track.

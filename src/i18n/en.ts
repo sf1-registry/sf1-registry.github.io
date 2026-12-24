@@ -18,10 +18,10 @@ export default {
   siteSource: "This website on GitHub",
   registrySource: "The registry on GitHub",
   home: {
-    title: "sf1: SoundFonts, one instrument at a time",
+    title: "sf1: SoundFonts, one file per instrument",
     description:
       "sf1 splits SoundFonts into one file per instrument, and lets a MIDI file record which instruments it uses.",
-    headline: "SoundFonts, one instrument at a time",
+    headline: "SoundFonts, one file per instrument",
     lead: "Most SoundFonts pack hundreds of instruments into one file. sf1 splits them into one file per instrument, and lets a MIDI file record which instruments it uses. If your song has a piano from one SoundFont and drums from another, you can look up the same files later.",
     differencesTitle: "How it differs from an ordinary SoundFont",
     differencesIntro:
@@ -71,7 +71,7 @@ export default {
         text: "The SoundFont and the instrument. You can search for it or ask other people about it.",
       },
       {
-        code: "@sha256:e2f6e243…0f3d",
+        code: "@sha256:e2f6e24…",
         name: "Hash",
         text: "An app uses it to check that a file is the same one the song was made with.",
       },
@@ -143,6 +143,7 @@ export default {
     instrumentCount: "Instruments: {count}",
     searchInstruments: "Search instruments by name or hash",
     copy: "Copy reference",
+    copyHash: "Copy hash",
     copied: "Copied",
     download: "Download",
   },
