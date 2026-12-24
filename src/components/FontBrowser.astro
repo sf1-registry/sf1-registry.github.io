@@ -1,0 +1,25 @@
+---
+import { type Locale, messages, pagePath } from "../i18n"
+
+interface Props {
+  locale: Locale
+  /** Only shows this many popular ones, without the search */
+  limit?: number
+}
+
+const { locale, limit } = Astro.props
+const t = messages[locale].soundfonts
+---
+
+<font-browser
+  data-texts={JSON.stringify(t)}
+  data-path={pagePath(locale, "soundfonts")}
+  data-submit={pagePath(locale, "registry")}
+  data-limit={limit}
+>
+  <p>{t.loading}</p>
+  <noscript><p>{t.noScript}</p></noscript>
+</font-browser>
+<script>
+  import "../scripts/browser"
+</script>

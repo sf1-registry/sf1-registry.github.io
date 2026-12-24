@@ -1,16 +1,15 @@
 ---
 import { type Locale, messages, pagePath } from "../i18n"
 import Layout from "../layouts/Layout.astro"
-import { isRegistryOpen } from "../site"
-import Demo from "./Demo.astro"
+import FontBrowser from "./FontBrowser.astro"
 
 interface Props {
   locale: Locale
 }
 
 const { locale } = Astro.props
-const messagesOfPage = messages[locale]
-const t = messagesOfPage.home
+const t = messages[locale].home
+const [, ordinary, split] = t.differencesHead
 ---
 
 <Layout locale={locale} page="home" title={t.title} description={t.description}>
@@ -18,7 +17,37 @@ const t = messagesOfPage.home
     <h1>{t.headline}</h1>
     <p class="lead">{t.lead}</p>
   </div>
-  <Demo t={t} />
+
+  <section class="block">
+    <h2>{t.differencesTitle}</h2>
+    <p>{t.differencesIntro}</p>
+    <table class="differences">
+      <thead>
+        <tr>
+          <td></td>
+          <th scope="col">{ordinary}</th>
+          <th scope="col">{split}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          t.differences.map(([name, a, b]) => (
+            <tr>
+              <th scope="row">{name}</th>
+              <td data-label={ordinary}>{a}</td>
+              <td data-label={split}>{b}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </section>
+
+  <section class="block">
+    <h2>{t.popularTitle}</h2>
+    <FontBrowser locale={locale} limit={5} />
+    <p><a href={pagePath(locale, "soundfonts")}>{t.popularMore}</a></p>
+  </section>
 
   <section class="block">
     <h2>{t.lineTitle}</h2>
@@ -44,21 +73,6 @@ const t = messagesOfPage.home
   </section>
 
   <section class="block">
-    <h2>{t.stepsTitle}</h2>
-    <ol class="steps">
-      {
-        t.steps.map((step) => (
-          <li>
-            <h3>{step.title}</h3>
-            <p>{step.text}</p>
-          </li>
-        ))
-      }
-    </ol>
-    <p><a href={pagePath(locale, "protocol")}>{t.stepsMore}</a></p>
-  </section>
-
-  <section class="block">
     <h2>{t.useTitle}</h2>
     <ul class="uses">
       {
@@ -71,6 +85,5 @@ const t = messagesOfPage.home
         ))
       }
     </ul>
-    {!isRegistryOpen && <p class="note">{messagesOfPage.notOpen}</p>}
   </section>
 </Layout>

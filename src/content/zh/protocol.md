@@ -9,8 +9,8 @@ description: 乐曲如何用名称指定 SoundFont 音色，以及软件如何�
 ## 引用的写法
 
 ```
-sf1:a320u/acoustic-piano@sha256:3d1418e4…0b93
-sf1:@sha256:3d1418e4…0b93?title=Harp&font=Minecraft%20Pack
+sf1:a320u/acoustic-piano@sha256:b7280ac8…89f9
+sf1:@sha256:b7280ac8…89f9?title=Harp&font=Minecraft%20Pack
 ```
 
 第一种写法指向注册表中的音色，第二种用于你自己收藏的文件。示例中省略了部分哈希值，实际的引用必须写出全部 64 位。
@@ -32,7 +32,7 @@ sf1:@sha256:3d1418e4…0b93?title=Harp&font=Minecraft%20Pack
 把引用写成文本事件（`FF 01`），后面加一个空格，再写上 1 到 16 的 MIDI 通道：
 
 ```
-sf1:a320u/acoustic-piano@sha256:3d1418e4…0b93 channel=1
+sf1:a320u/acoustic-piano@sha256:b7280ac8…89f9 channel=1
 ```
 
 - 它的作用类似音色变更（Program Change）：从这个位置开始，该通道使用这个音色。

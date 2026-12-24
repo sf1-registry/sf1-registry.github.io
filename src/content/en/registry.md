@@ -6,19 +6,13 @@ description: The public sf1 registry of SoundFont instruments, how to use its fi
 
 The sf1 registry splits SoundFonts into one small file per instrument and publishes them on npm. CDNs that mirror npm, such as jsDelivr and unpkg, deliver the files. It is the default registry, but not the only possible one.
 
-## Using an instrument in JavaScript
+## Finding an instrument
 
-```js
-import { instruments } from "https://cdn.jsdelivr.net/npm/@sf1/soundfonts@1.12.0/index.js"
+[All SoundFonts](/soundfonts/) in the registry can be searched here, with the instruments in each one. The [developer pages](/developers/) have examples for several programming languages.
 
-const { url, metadataUrl } = instruments["acoustic-piano"]
-const metadata = await (await fetch(metadataUrl)).json()
-const soundFont = await (await fetch(url)).arrayBuffer()
-```
+For each instrument, the registry has two files:
 
-Every version of `@sf1/soundfonts` contains one SoundFont, so the version number selects the SoundFont. Each instrument has two files:
-
-- A complete SoundFont with only this instrument, as SF2 or SF3, for any synthesizer.
+- A complete SoundFont with only this instrument, as SF2 or SF3, for any synthesizer that reads the format.
 - A JSON file with its zones, envelopes and samples, so that JavaScript needs no SoundFont parser.
 
 [format.md](https://github.com/sf1-registry/soundfonts/blob/main/docs/format.md) describes every field.

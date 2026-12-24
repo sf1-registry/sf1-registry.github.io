@@ -1,0 +1,117 @@
+---
+import { getEntry, render } from "astro:content"
+import { examples, instrumentsExample, libraries } from "../developers"
+import {
+  type Locale,
+  messages,
+  pagePath,
+  type TopicId,
+  topicIds,
+} from "../i18n"
+import Layout from "../layouts/Layout.astro"
+
+interface Props {
+  locale: Locale
+  /** Missing on the first page */
+  topic?: TopicId | undefined
+}
+
+const { locale, topic } = Astro.props
+const t = messages[locale].developers
+
+const entryId =
+  topic === undefined
+    ? "developers"
+    : topic === "other-languages"
+      ? topic
+      : undefined
+const entry = entryId && (await getEntry("pages", `${locale}/${entryId}`))
+if (entryId && !entry) throw new Error(`No text for ${locale}/${entryId}`)
+const Content = entry ? (await render(entry)).Content : undefined
+
+const text = topic && t.texts[topic]
+const title = topic ? t.topics[topic] : (entry?.data.title ?? "")
+const description = entry ? entry.data.description : (text ?? "")
+const library = libraries.find((l) => l.topic === topic)
+const code = topic && examples[topic]
+---
+
+<Layout
+  locale={locale}
+  page="developers"
+  topic={topic}
+  title={`${title} | sf1`}
+  description={description}
+>
+  <div class="with-sidebar">
+    <nav class="sidebar" aria-label={messages[locale].nav.developers}>
+      <ul>
+        <li>
+          <a
+            href={pagePath(locale, "developers")}
+            aria-current={topic === undefined ? "page" : undefined}
+          >
+            {t.overview}
+          </a>
+        </li>
+        {
+          topicIds.map((id) => (
+            <li>
+              <a
+                href={pagePath(locale, "developers", id)}
+                aria-current={id === topic ? "page" : undefined}
+              >
+                {t.topics[id]}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="topic">
+      <h1>{title}</h1>
+      <div class="prose">
+        {Content && <Content />}
+        {
+          library && (
+            <p>
+              {t.library}: <a href={library.url}>{library.name}</a>
+            </p>
+          )
+        }
+        {text && <p>{text}</p>}
+        {code && <pre tabindex="0"><code>{code.trimEnd()}</code></pre>}
+        {
+          topic === "javascript" && (
+            <>
+              <h2>{t.instrumentsTitle}</h2>
+              <p>{t.instruments}</p>
+              <pre tabindex="0"><code>{instrumentsExample.trimEnd()}</code></pre>
+            </>
+          )
+        }
+        {
+          topic === undefined && (
+            <>
+              <h2>{t.librariesTitle}</h2>
+              <table>
+                <tbody>
+                  {libraries.map((l) => (
+                    <tr>
+                      <td>
+                        <a href={pagePath(locale, "developers", l.topic)}>
+                          {t.topics[l.topic]}
+                        </a>
+                      </td>
+                      <td>{l.name}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</Layout>

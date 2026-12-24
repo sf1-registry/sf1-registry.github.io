@@ -6,8 +6,26 @@ import zh from "./zh"
 export const locales = ["en", "ja", "zh"] as const
 export type Locale = (typeof locales)[number]
 
-export const pageIds = ["home", "protocol", "registry", "apps"] as const
+export const pageIds = [
+  "home",
+  "soundfonts",
+  "developers",
+  "protocol",
+  "registry",
+  "apps",
+] as const
 export type PageId = (typeof pageIds)[number]
+
+/** Pages below the one for developers */
+export const topicIds = [
+  "javascript",
+  "python",
+  "rust",
+  "c",
+  "other-languages",
+  "lookup",
+] as const
+export type TopicId = (typeof topicIds)[number]
 
 export interface Messages {
   /** The name of the language in itself */
@@ -20,26 +38,75 @@ export interface Messages {
   footer: string
   siteSource: string
   registrySource: string
-  notOpen: string
   home: {
     title: string
     description: string
     headline: string
     lead: string
-    demoLabel: string
-    found: string
-    foundText: string
-    missing: string
-    missingText: string
+    differencesTitle: string
+    differencesIntro: string
+    /** What is compared, an ordinary SoundFont, sf1 */
+    differencesHead: [string, string, string]
+    differences: [string, string, string][]
+    popularTitle: string
+    popularMore: string
     lineTitle: string
     lineIntro: string
     parts: { code: string; name: string; text: string }[]
     lineMore: string
-    stepsTitle: string
-    steps: { title: string; text: string }[]
-    stepsMore: string
     useTitle: string
     uses: { title: string; text: string; link: string; page: PageId }[]
+  }
+  soundfonts: {
+    title: string
+    description: string
+    intro: string
+    loading: string
+    noScript: string
+    failed: string
+    retry: string
+    empty: string
+    submit: string
+    unknown: string
+    back: string
+    search: string
+    searchHint: string
+    order: string
+    orders: Record<"popular" | "newest" | "name", string>
+    /** {count} is replaced */
+    count: string
+    nothing: string
+    official: string
+    officialNote: string
+    id: string
+    sourceHash: string
+    edition: string
+    author: string
+    license: string
+    copyright: string
+    submitter: string
+    date: string
+    packageVersion: string
+    requests: string
+    requestsNote: string
+    files: string
+    instruments: string
+    /** {count} is replaced */
+    instrumentCount: string
+    searchInstruments: string
+    copy: string
+    copied: string
+    download: string
+  }
+  developers: {
+    overview: string
+    topics: Record<TopicId, string>
+    /** Not for pages that have a Markdown file */
+    texts: Partial<Record<TopicId, string>>
+    library: string
+    librariesTitle: string
+    instrumentsTitle: string
+    instruments: string
   }
   apps: {
     empty: string
@@ -53,7 +120,12 @@ export interface Messages {
 
 export const messages: Record<Locale, Messages> = { en, ja, zh }
 
-export function pagePath(locale: Locale, page: PageId): string {
+export function pagePath(
+  locale: Locale,
+  page: PageId,
+  topic?: TopicId,
+): string {
   const prefix = locale === "en" ? "/" : `/${locale}/`
-  return page === "home" ? prefix : `${prefix}${page}/`
+  if (page === "home") return prefix
+  return topic ? `${prefix}${page}/${topic}/` : `${prefix}${page}/`
 }

@@ -35,7 +35,10 @@ specification itself is in the
 [registry repository](https://github.com/sf1-registry/soundfonts/tree/main/docs). If this
 website differs from it, the specification is right.
 
-When the first SoundFont is on npm, set `isRegistryOpen` in `src/site.ts` to `true`.
+The list of SoundFonts is not in this repository. The browser loads it from `@sf1/index`, and the
+numbers behind "popular" from the jsDelivr API.
+
+The code on the pages for developers is in `src/examples`. Run an example before you change it.
 
 ## Development
 

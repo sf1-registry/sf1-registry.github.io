@@ -1,21 +1,29 @@
 ---
 import "@fontsource-variable/archivo/wdth.css"
-import "@fontsource/dotgothic16/latin-400.css"
 import "../styles/global.css"
-import { type Locale, locales, messages, type PageId, pagePath } from "../i18n"
+import {
+  type Locale,
+  locales,
+  messages,
+  type PageId,
+  pageIds,
+  pagePath,
+  type TopicId,
+} from "../i18n"
 import { registryRepository, siteRepository } from "../site"
 
 interface Props {
   locale: Locale
   page: PageId
+  topic?: TopicId | undefined
   title: string
   description: string
 }
 
-const { locale, page, title, description } = Astro.props
+const { locale, page, topic, title, description } = Astro.props
 const t = messages[locale]
-const url = (l: Locale) => new URL(pagePath(l, page), Astro.site)
-const sections = ["protocol", "registry", "apps"] as const
+const url = (l: Locale) => new URL(pagePath(l, page, topic), Astro.site)
+const sections = pageIds.filter((id) => id !== "home")
 ---
 
 <!doctype html>
@@ -49,7 +57,9 @@ const sections = ["protocol", "registry", "apps"] as const
           sections.map((id) => (
             <a
               href={pagePath(locale, id)}
-              aria-current={id === page ? "page" : undefined}
+              aria-current={
+                id !== page ? undefined : topic ? "true" : "page"
+              }
             >
               {t.nav[id]}
             </a>
@@ -60,7 +70,7 @@ const sections = ["protocol", "registry", "apps"] as const
         {
           locales.map((l) => (
             <a
-              href={pagePath(l, page)}
+              href={pagePath(l, page, topic)}
               lang={messages[l].htmlLang}
               hreflang={messages[l].htmlLang}
               aria-current={l === locale ? "true" : undefined}

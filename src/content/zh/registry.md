@@ -6,19 +6,13 @@ description: 收集 SoundFont 音色的公共注册表 sf1，以及如何使用�
 
 sf1 注册表把 SoundFont 按音色拆分成小文件，并发布到 npm。jsDelivr、unpkg 等 npm 镜像 CDN 负责分发这些文件。它是默认的注册表，但你也可以使用其他注册表。
 
-## 在 JavaScript 中使用音色
+## 查找音色
 
-```js
-import { instruments } from "https://cdn.jsdelivr.net/npm/@sf1/soundfonts@1.12.0/index.js"
+在 [SoundFont 列表](/zh/soundfonts/)中可以搜索注册表里的 SoundFont 和其中的音色。[开发者页面](/zh/developers/)中有多种编程语言的示例。
 
-const { url, metadataUrl } = instruments["acoustic-piano"]
-const metadata = await (await fetch(metadataUrl)).json()
-const soundFont = await (await fetch(url)).arrayBuffer()
-```
+每个音色在注册表中有两个文件：
 
-`@sf1/soundfonts` 的每个版本包含一个 SoundFont，因此版本号决定使用哪个 SoundFont。每个音色有两个文件：
-
-- 只包含这个音色的完整 SoundFont（SF2 或 SF3），可用于任何合成器。
+- 只包含这个音色的完整 SoundFont（SF2 或 SF3），可用于任何支持该格式的合成器。
 - 记录区域、包络和采样信息的 JSON 文件，这样 JavaScript 无需解析 SoundFont。
 
 各字段的说明见 [format.md](https://github.com/sf1-registry/soundfonts/blob/main/docs/format.md)（英文）。
