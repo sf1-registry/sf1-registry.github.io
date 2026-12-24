@@ -18,10 +18,10 @@ export default {
   siteSource: "This website on GitHub",
   registrySource: "The registry on GitHub",
   home: {
-    title: "sf1: SoundFonts split into single instruments",
+    title: "sf1: SoundFonts, one instrument at a time",
     description:
       "sf1 splits SoundFonts into one file per instrument, and lets a MIDI file record which instruments it uses.",
-    headline: "SoundFonts split into single instruments",
+    headline: "SoundFonts, one instrument at a time",
     lead: "Most SoundFonts pack hundreds of instruments into one file. sf1 splits them into one file per instrument, and lets a MIDI file record which instruments it uses. If your song has a piano from one SoundFont and drums from another, you can look up the same files later.",
     differencesTitle: "How it differs from an ordinary SoundFont",
     differencesIntro:

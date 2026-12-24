@@ -18,10 +18,10 @@ export default {
   siteSource: "このサイトのGitHub",
   registrySource: "レジストリのGitHub",
   home: {
-    title: "sf1: SoundFontを楽器ごとに分けて使う",
+    title: "sf1: SoundFontを、楽器ひとつずつ",
     description:
       "sf1はSoundFontを楽器ごとのファイルに分け、どの楽器を使ったかをMIDIファイルに記録できるようにします。",
-    headline: "SoundFontを楽器ごとに分けて使う",
+    headline: "SoundFontを、楽器ひとつずつ",
     lead: "SoundFontの多くは、何百もの楽器を1つのファイルにまとめたものです。sf1はこれを楽器ごとのファイルに分け、どの楽器を使ったかをMIDIファイルに記録できるようにします。ピアノとドラムに別々のSoundFontを使った曲でも、あとから同じファイルを探せます。",
     differencesTitle: "普通のSoundFontとの違い",
     differencesIntro:

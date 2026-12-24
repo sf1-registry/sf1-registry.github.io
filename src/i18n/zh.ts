@@ -18,10 +18,10 @@ export default {
   siteSource: "本网站的 GitHub 仓库",
   registrySource: "注册表的 GitHub 仓库",
   home: {
-    title: "sf1：把 SoundFont 按乐器拆开使用",
+    title: "sf1：把 SoundFont 拆成一件件乐器",
     description:
       "sf1 把 SoundFont 拆分成每件乐器一个文件，并让 MIDI 文件能够记录使用了哪些乐器。",
-    headline: "把 SoundFont 按乐器拆开使用",
+    headline: "把 SoundFont 拆成一件件乐器",
     lead: "大多数 SoundFont 把几百件乐器装在一个文件里。sf1 把它拆分成每件乐器一个文件，并让 MIDI 文件能够记录使用了哪些乐器。即使钢琴和鼓来自不同的 SoundFont，以后也能找到同样的文件。",
     differencesTitle: "与普通 SoundFont 的区别",
     differencesIntro:
