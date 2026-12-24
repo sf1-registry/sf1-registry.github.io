@@ -1,0 +1,76 @@
+---
+import { type Locale, messages, pagePath } from "../i18n"
+import Layout from "../layouts/Layout.astro"
+import { isRegistryOpen } from "../site"
+import Demo from "./Demo.astro"
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const messagesOfPage = messages[locale]
+const t = messagesOfPage.home
+---
+
+<Layout locale={locale} page="home" title={t.title} description={t.description}>
+  <div class="hero">
+    <h1>{t.headline}</h1>
+    <p class="lead">{t.lead}</p>
+  </div>
+  <Demo t={t} />
+
+  <section class="block">
+    <h2>{t.lineTitle}</h2>
+    <p>{t.lineIntro}</p>
+    <p class="line">
+      <code>{
+        t.parts.map((part, i) => (
+          <><span class={`part part-${i}`}>{part.code}</span>{i === 2 && " "}<wbr /></>
+        ))
+      }</code>
+    </p>
+    <dl class="parts">
+      {
+        t.parts.map((part, i) => (
+          <div class={`part-${i}`}>
+            <dt>{part.name}</dt>
+            <dd>{part.text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p><a href={pagePath(locale, "protocol")}>{t.lineMore}</a></p>
+  </section>
+
+  <section class="block">
+    <h2>{t.stepsTitle}</h2>
+    <ol class="steps">
+      {
+        t.steps.map((step) => (
+          <li>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <p><a href={pagePath(locale, "protocol")}>{t.stepsMore}</a></p>
+  </section>
+
+  <section class="block">
+    <h2>{t.useTitle}</h2>
+    <ul class="uses">
+      {
+        t.uses.map((use) => (
+          <li>
+            <h3>{use.title}</h3>
+            <p>{use.text}</p>
+            <a href={pagePath(locale, use.page)}>{use.link}</a>
+          </li>
+        ))
+      }
+    </ul>
+    {!isRegistryOpen && <p class="note">{messagesOfPage.notOpen}</p>}
+  </section>
+</Layout>

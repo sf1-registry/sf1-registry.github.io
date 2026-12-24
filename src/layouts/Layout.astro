@@ -1,0 +1,85 @@
+---
+import "@fontsource-variable/archivo/wdth.css"
+import "@fontsource/dotgothic16/latin-400.css"
+import "../styles/global.css"
+import { type Locale, locales, messages, type PageId, pagePath } from "../i18n"
+import { registryRepository, siteRepository } from "../site"
+
+interface Props {
+  locale: Locale
+  page: PageId
+  title: string
+  description: string
+}
+
+const { locale, page, title, description } = Astro.props
+const t = messages[locale]
+const url = (l: Locale) => new URL(pagePath(l, page), Astro.site)
+const sections = ["protocol", "registry", "apps"] as const
+---
+
+<!doctype html>
+<html lang={t.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url(locale)} />
+    <meta property="og:image" content={new URL("/og.png", Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={url(locale)} />
+    {
+      locales.map((l) => (
+        <link rel="alternate" hreflang={messages[l].htmlLang} href={url(l)} />
+      ))
+    }
+    <link rel="alternate" hreflang="x-default" href={url("en")} />
+  </head>
+  <body>
+    <a class="skip" href="#content">{t.skip}</a>
+    <header class="site-header">
+      <a class="logo" href={pagePath(locale, "home")}>sf1</a>
+      <nav class="sections" aria-label={t.navLabel}>
+        {
+          sections.map((id) => (
+            <a
+              href={pagePath(locale, id)}
+              aria-current={id === page ? "page" : undefined}
+            >
+              {t.nav[id]}
+            </a>
+          ))
+        }
+      </nav>
+      <nav class="languages" aria-label={t.languageLabel}>
+        {
+          locales.map((l) => (
+            <a
+              href={pagePath(l, page)}
+              lang={messages[l].htmlLang}
+              hreflang={messages[l].htmlLang}
+              aria-current={l === locale ? "true" : undefined}
+            >
+              {messages[l].language}
+            </a>
+          ))
+        }
+      </nav>
+    </header>
+    <main id="content">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <p>{t.footer}</p>
+      <ul>
+        <li><a href={registryRepository}>{t.registrySource}</a></li>
+        <li><a href={siteRepository}>{t.siteSource}</a></li>
+      </ul>
+    </footer>
+  </body>
+</html>

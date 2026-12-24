@@ -1,0 +1,34 @@
+---
+import "@fontsource-variable/archivo/wdth.css"
+import "../styles/global.css"
+import { locales, messages, pagePath } from "../i18n"
+
+const texts = {
+  en: ["This page does not exist", "Go to the home page"],
+  ja: ["このページはありません", "ホームへ移動"],
+  zh: ["此页面不存在", "前往首页"],
+} as const
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="robots" content="noindex" />
+    <title>404 | sf1</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main class="not-found">
+      {
+        locales.map((l) => (
+          <section lang={messages[l].htmlLang}>
+            <h1>{texts[l][0]}</h1>
+            <a href={pagePath(l, "home")}>{texts[l][1]}</a>
+          </section>
+        ))
+      }
+    </main>
+  </body>
+</html>

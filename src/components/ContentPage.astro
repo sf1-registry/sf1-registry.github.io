@@ -1,0 +1,43 @@
+---
+import { getEntry, render } from "astro:content"
+import { type Locale, messages } from "../i18n"
+import Layout from "../layouts/Layout.astro"
+import { isRegistryOpen, newAppUrl } from "../site"
+import AppList from "./AppList.astro"
+
+interface Props {
+  locale: Locale
+  page: "protocol" | "registry" | "apps"
+}
+
+const { locale, page } = Astro.props
+const entry = await getEntry("pages", `${locale}/${page}`)
+if (!entry) throw new Error(`No text for ${locale}/${page}`)
+const { Content } = await render(entry)
+const { title, description } = entry.data
+---
+
+<Layout
+  locale={locale}
+  page={page}
+  title={`${title} | sf1`}
+  description={description}
+>
+  <h1>{title}</h1>
+  {page === "apps" && <AppList locale={locale} />}
+  {
+    page === "registry" && !isRegistryOpen && (
+      <p class="note">{messages[locale].notOpen}</p>
+    )
+  }
+  <div class="prose"><Content /></div>
+  {
+    page === "apps" && (
+      <p>
+        <a class="button" href={newAppUrl}>
+          {messages[locale].apps.add}
+        </a>
+      </p>
+    )
+  }
+</Layout>

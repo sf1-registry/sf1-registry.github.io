@@ -1,0 +1,45 @@
+---
+import { getCollection } from "astro:content"
+import { type Locale, messages } from "../i18n"
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = messages[locale].apps
+const apps = (await getCollection("apps"))
+  .map((entry) => entry.data)
+  .sort((a, b) => a.name.localeCompare(b.name, "en"))
+---
+
+{
+  apps.length === 0 ? (
+    <div class="empty">
+      <h2>{t.empty}</h2>
+      <p>{t.emptyText}</p>
+    </div>
+  ) : (
+    <ul class="apps">
+      {apps.map((app) => (
+        <li class="apps-item">
+          <h2>
+            <a href={app.url}>{app.name}</a>
+          </h2>
+          <p lang={app.description[locale] ? undefined : "en"}>
+            {app.description[locale] ?? app.description.en}
+          </p>
+          <ul class="features">
+            {app.features.map((id) => (
+              <li>{t.features[id]}</li>
+            ))}
+          </ul>
+          <p class="platforms">
+            {app.platforms.map((id) => t.platforms[id]).join(", ")}
+            {app.source && <a class="platforms-source" href={app.source}>{t.source}</a>}
+          </p>
+        </li>
+      ))}
+    </ul>
+  )
+}

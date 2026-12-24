@@ -1,0 +1,46 @@
+---
+// The display of a 1990s sound module, showing what a program does with a reference.
+// The text on it is English in all languages, like on the real ones.
+import type { Messages } from "../i18n"
+
+interface Props {
+  t: Messages["home"]
+}
+
+const { t } = Astro.props
+/** Levels of the 16 MIDI channels, in segments */
+const levels = [9, 6, 7, 4, 0, 5, 0, 3, 0, 8, 0, 0, 2, 0, 0, 0]
+---
+
+<section class="demo" aria-label={t.demoLabel}>
+  <div class="choices">
+    <label><input type="radio" name="state" value="found" checked />{t.found}</label>
+    <label><input type="radio" name="state" value="missing" />{t.missing}</label>
+  </div>
+  <div class="display" lang="en" aria-hidden="true">
+    <p class="when-found">
+      <span>01 acoustic-piano</span>
+      <span>a320u</span>
+      <span>sha256 3d1418e4 OK</span>
+    </p>
+    <p class="when-missing">
+      <span>01 Piano 1 (GM)</span>
+      <span>acoustic-piano / a320u</span>
+      <span>file not found. substitute?</span>
+    </p>
+    <ol class="levels">
+      {
+        levels.map((level, i) => (
+          <li style={`--level: ${level}`}>
+            <span class="bar" />
+            {i + 1}
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+  <div class="explanation" aria-live="polite">
+    <p class="when-found">{t.foundText}</p>
+    <p class="when-missing">{t.missingText}</p>
+  </div>
+</section>
