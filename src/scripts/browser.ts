@@ -153,11 +153,6 @@ export class FontBrowser extends HTMLElement {
             element("a", { href: this.fontPath(font) }, font.name),
           ),
         )
-        if (font.files.some((f) => f.isOfficial)) {
-          item.firstElementChild?.append(
-            element("span", { className: "official" }, t.official),
-          )
-        }
         item.append(
           element("p", {}, font.description),
           this.facts([
@@ -180,7 +175,6 @@ export class FontBrowser extends HTMLElement {
     const t = this.texts
     const file =
       font.files.find((f) => f.packageVersion === version) ??
-      font.files.findLast((f) => f.isOfficial) ??
       (font.files.at(-1) as FontFile)
     const { instruments, copyright } = await loadManifest(file.packageVersion)
 
@@ -250,7 +244,6 @@ export class FontBrowser extends HTMLElement {
       element("p", { className: "lead" }, font.description),
       this.facts(facts),
     )
-    if (file.isOfficial) this.append(element("p", {}, t.officialNote))
     if (font.files.length > 1) {
       this.append(element("h2", {}, t.files), this.files(font, file))
     }
@@ -275,7 +268,6 @@ export class FontBrowser extends HTMLElement {
         const label = [
           file.edition ?? file.sourceSha256.slice(0, 12),
           this.date(file),
-          ...(file.isOfficial ? [this.texts.official] : []),
         ].join(", ")
         return element(
           "li",

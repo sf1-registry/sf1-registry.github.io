@@ -76,8 +76,6 @@ export interface Messages {
     /** {count} is replaced */
     count: string
     nothing: string
-    official: string
-    officialNote: string
     id: string
     sourceHash: string
     edition: string

@@ -348,15 +348,6 @@ font-browser {
   font-size: 1.2rem;
 }
 
-.official {
-  margin-left: 0.7rem;
-  padding: 0.15rem 0.5rem;
-  border-radius: 4px;
-  background: var(--used);
-  font-size: 0.85rem;
-  font-stretch: 100%;
-}
-
 .facts {
   display: flex;
   flex-wrap: wrap;
