@@ -14,6 +14,9 @@ importers:
       astro:
         specifier: ^7.5.3
         version: 7.5.3(@types/node@22.20.8)(yaml@2.9.1)
+      spessasynth_lib:
+        specifier: ^4.4.13
+        version: 4.4.13
     devDependencies:
       '@astrojs/check':
         specifier: ^0.9.12
@@ -922,6 +925,9 @@ packages:
       picomatch:
         optional: true
 
+  fflate@0.8.3:
+    resolution: {integrity: sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA==}
+
   flattie@1.1.1:
     resolution: {integrity: sha512-9UbaD6XdAL97+k/n+N7JwX46K/M6Zc6KcFYskrYL8wbBV/Uyk0CTAMY0VT+qiK5PM7AIc9aTWYtq65U7T+aCNQ==}
     engines: {node: '>=8'}
@@ -1283,6 +1289,16 @@ packages:
 
   space-separated-tokens@2.0.2:
     resolution: {integrity: sha512-PEGlAwrG8yXGXRjW32fGbg66JAlOAwbObuqVoJpv/mRgoWDQfgH1wDPvtzWyUSNAXBGSk8h755YDbbcEy3SH2Q==}
+
+  spessasynth_core@4.4.16:
+    resolution: {integrity: sha512-2/wq9pcn5ER2/wQxVThX6ARBjL3saMR5SSSD5pGyf5huU/ywbqTRpMWTpNgAtnLtR81OebBQRmInHQZWU2dsSg==}
+
+  spessasynth_lib@4.4.13:
+    resolution: {integrity: sha512-8VYCqSBAsX10dq92P/RtaEgJgHkfpnYjz9M5AI/nWrYUotCEpDFj8rolKzGQ50eNmMOSoeCFs+FjsLNcIay1Tg==}
+
+  stb-vorbis@0.0.8:
+    resolution: {integrity: sha512-Ie2aMUt/su9FkfDefNy0Zmbx1U3/UO8MQU0vpdPfrymgGL4DaWXt17aT6KX7ZjrpLHicij4x+e3pTtGQEP3duw==}
+    engines: {node: '>=18'}
 
   string-width@7.2.0:
     resolution: {integrity: sha512-tsaTIkKW9b4N+AEj+SVA+WhJzV7/zMhcSu78mLKWSk7cXMOSHsBKFWUs0fWwq8QyK3MgJBQRX6Gbi4kYbdvGkQ==}
@@ -2540,6 +2556,8 @@ snapshots:
     optionalDependencies:
       picomatch: 4.0.7
 
+  fflate@0.8.3: {}
+
   flattie@1.1.1: {}
 
   fnv1a-64@0.1.2: {}
@@ -2909,6 +2927,17 @@ snapshots:
   source-map-js@1.3.0: {}
 
   space-separated-tokens@2.0.2: {}
+
+  spessasynth_core@4.4.16:
+    dependencies:
+      fflate: 0.8.3
+      stb-vorbis: 0.0.8
+
+  spessasynth_lib@4.4.13:
+    dependencies:
+      spessasynth_core: 4.4.16
+
+  stb-vorbis@0.0.8: {}
 
   string-width@7.2.0:
     dependencies:

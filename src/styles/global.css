@@ -379,6 +379,68 @@ font-browser h2 {
   padding: 0.6rem 1.25rem 0.6rem 0;
 }
 
+.instrument-name {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.play {
+  position: relative;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  /* The symbol lines up with the text below, not the circle around it */
+  margin-left: -0.4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+}
+
+/* Easier to hit with a finger than the circle */
+.play::after {
+  content: "";
+  position: absolute;
+  inset: -0.4rem;
+}
+
+@media (hover: hover) {
+  .play:hover {
+    background: color-mix(in srgb, var(--case) 60%, transparent);
+  }
+}
+
+.play[data-state="playing"] {
+  color: var(--link);
+}
+
+.play svg {
+  position: absolute;
+  inset: 0;
+  fill: currentcolor;
+}
+
+.play .ring {
+  display: none;
+  fill: none;
+  stroke: var(--link);
+  stroke-width: 1.5;
+  rotate: -90deg;
+}
+
+.play[data-state="loading"] .ring {
+  display: block;
+  /* The start of the line shows at once, so that a slow file looks alive */
+  stroke-dasharray: max(var(--progress), 0.06) 1;
+  transition: stroke-dasharray 0.15s linear;
+}
+
+.play.failed {
+  color: var(--part-2);
+}
+
 .reference {
   display: flex;
   align-items: flex-start;

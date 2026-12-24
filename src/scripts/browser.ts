@@ -1,9 +1,11 @@
 import type { Messages } from "../i18n"
 import { element, icon } from "./dom"
+import { playButton, stopIfHidden } from "./play-button"
 import {
   type Font,
   type FontFile,
-  fontFileUrl,
+  fontFileUrls,
+  type Instrument,
   loadFonts,
   loadManifest,
   loadRequests,
@@ -197,49 +199,19 @@ export class FontBrowser extends HTMLElement {
     const input = element("input", { type: "search" })
     const count = element("p", { className: "count", role: "status" })
     const body = element("tbody")
+    // Made once, so that a search does not reset the buttons
+    const rows = instruments.map((i) => ({
+      texts: [i.id, i.name, i.sha256],
+      row: this.instrumentRow(font, file, i),
+    }))
     const update = () => {
-      const found = instruments.filter((i) =>
-        matches(input.value.trim(), [i.id, i.name, i.sha256]),
-      )
+      const found = rows.filter((r) => matches(input.value.trim(), r.texts))
       count.textContent = t.instrumentCount.replace(
         "{count}",
         this.number(found.length),
       )
-      body.replaceChildren(
-        ...found.map((i) => {
-          return element(
-            "tr",
-            {},
-            element(
-              "td",
-              {},
-              i.name,
-              this.copyLabel(
-                `sf1:${font.id}/${i.id}@sha256:${i.sha256}`,
-                t.copy,
-                `sf1:${font.id}/${i.id}@sha256:${shortHash(i.sha256)}`,
-              ),
-            ),
-            element(
-              "td",
-              {},
-              `${i.format.toUpperCase()}, ${this.number(Math.ceil(i.size / 1000))} KB`,
-            ),
-            element(
-              "td",
-              { className: "actions" },
-              element(
-                "a",
-                {
-                  href: fontFileUrl(file.packageVersion, i.file),
-                  ariaLabel: `${t.download}: ${i.name}`,
-                },
-                t.download,
-              ),
-            ),
-          )
-        }),
-      )
+      body.replaceChildren(...found.map((r) => r.row))
+      stopIfHidden()
     }
     input.oninput = update
     update()
@@ -261,6 +233,45 @@ export class FontBrowser extends HTMLElement {
       count,
       element("table", { className: "instruments" }, body),
       this.back(),
+    )
+  }
+
+  private instrumentRow(font: Font, file: FontFile, i: Instrument) {
+    const t = this.texts
+    const reference = `sf1:${font.id}/${i.id}@sha256:`
+    const urls = fontFileUrls(file.packageVersion, i.file)
+    return element(
+      "tr",
+      {},
+      element(
+        "td",
+        {},
+        element(
+          "div",
+          { className: "instrument-name" },
+          playButton(i, urls, t),
+          i.name,
+        ),
+        this.copyLabel(
+          reference + i.sha256,
+          t.copy,
+          reference + shortHash(i.sha256),
+        ),
+      ),
+      element(
+        "td",
+        {},
+        `${i.format.toUpperCase()}, ${this.number(Math.ceil(i.size / 1000))} KB`,
+      ),
+      element(
+        "td",
+        { className: "actions" },
+        element(
+          "a",
+          { href: urls[0] ?? "", ariaLabel: `${t.download}: ${i.name}` },
+          t.download,
+        ),
+      ),
     )
   }
 

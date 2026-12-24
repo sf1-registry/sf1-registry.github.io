@@ -146,6 +146,10 @@ export default {
     copyHash: "ハッシュをコピー",
     copied: "コピーしました",
     download: "ダウンロード",
+    play: "再生",
+    stop: "停止",
+    cancel: "キャンセル",
+    playFailed: "再生できませんでした。もう一度試す",
   },
   developers: {
     overview: "はじめに",

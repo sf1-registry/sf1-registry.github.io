@@ -146,6 +146,10 @@ export default {
     copyHash: "Copy hash",
     copied: "Copied",
     download: "Download",
+    play: "Play",
+    stop: "Stop",
+    cancel: "Cancel",
+    playFailed: "Could not play this. Try again",
   },
   developers: {
     overview: "Overview",
