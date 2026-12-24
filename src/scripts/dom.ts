@@ -20,7 +20,7 @@ export function icon(name: keyof typeof iconPaths): SVGSVGElement {
   return svgOf("path", { d: iconPaths[name] })
 }
 
-/** A circle that fills up from the top */
+/** A circle that fills up from the top. It turns as long as the progress is 0. */
 export function progressRing() {
   const svg = svgOf("circle", { cx: 8, cy: 8, r: 7, pathLength: 1 })
   svg.classList.add("ring")
@@ -28,6 +28,7 @@ export function progressRing() {
     svg,
     set: (progress: number) => {
       svg.style.setProperty("--progress", String(progress))
+      svg.classList.toggle("waiting", progress === 0)
     },
   }
 }
