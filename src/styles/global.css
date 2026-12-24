@@ -379,6 +379,54 @@ font-browser h2 {
   padding: 0.6rem 1.25rem 0.6rem 0;
 }
 
+.group {
+  border-top: 1px solid var(--case);
+}
+
+.group summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 0;
+  font-weight: 640;
+  cursor: pointer;
+}
+
+.group summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The usual triangle looks like the play buttons */
+.group summary::before {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin: 0 0.2rem 0 0.1rem;
+  border: solid currentcolor;
+  border-width: 2px 2px 0 0;
+  rotate: 45deg;
+}
+
+.group[open] summary::before {
+  rotate: 135deg;
+  translate: 0 -0.15rem;
+}
+
+.group summary:hover {
+  color: var(--link);
+}
+
+.group-count {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.95rem;
+}
+
+.group .instruments {
+  margin-bottom: 1rem;
+}
+
 .instrument-name {
   display: flex;
   align-items: center;

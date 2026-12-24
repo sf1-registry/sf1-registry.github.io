@@ -1,4 +1,5 @@
 import type { Messages } from "../i18n"
+import { categorize } from "./categories"
 import { element, icon } from "./dom"
 import { playButton, stopIfHidden } from "./play-button"
 import {
@@ -17,6 +18,12 @@ import {
 } from "./registry"
 
 type Texts = Messages["soundfonts"]
+
+interface InstrumentGroup {
+  node: HTMLElement
+  /** Shows the instruments that match, and returns how many */
+  show: (query: string) => number
+}
 
 /** The list and the page of one SoundFont, or only the most popular ones. */
 export class FontBrowser extends HTMLElement {
@@ -198,19 +205,25 @@ export class FontBrowser extends HTMLElement {
 
     const input = element("input", { type: "search" })
     const count = element("p", { className: "count", role: "status" })
-    const body = element("tbody")
+    const list = element("div")
     // Made once, so that a search does not reset the buttons
-    const rows = instruments.map((i) => ({
-      texts: [i.id, i.name, i.sha256],
-      row: this.instrumentRow(font, file, i),
-    }))
+    const categories = categorize(instruments)
+    const groups = categories
+      ? [...categories].map(([id, group]) =>
+          this.instrumentGroup(font, file, group, t.categories[id]),
+        )
+      : [this.instrumentGroup(font, file, instruments)]
     const update = () => {
-      const found = rows.filter((r) => matches(input.value.trim(), r.texts))
+      const query = input.value.trim()
+      const found = groups
+        .map(({ node, show }) => ({ node, size: show(query) }))
+        .filter((g) => g.size > 0)
+      const total = found.reduce((sum, g) => sum + g.size, 0)
       count.textContent = t.instrumentCount.replace(
         "{count}",
-        this.number(found.length),
+        this.number(total),
       )
-      body.replaceChildren(...found.map((r) => r.row))
+      list.replaceChildren(...found.map((g) => g.node))
       stopIfHidden()
     }
     input.oninput = update
@@ -231,9 +244,55 @@ export class FontBrowser extends HTMLElement {
         element("label", {}, t.searchInstruments, input),
       ),
       count,
-      element("table", { className: "instruments" }, body),
+      list,
       this.back(),
     )
+  }
+
+  /** A table of instruments. With a title, people can open and close it. */
+  private instrumentGroup(
+    font: Font,
+    file: FontFile,
+    instruments: readonly Instrument[],
+    title?: string,
+  ): InstrumentGroup {
+    const rows = instruments.map((i) => ({
+      texts: [i.id, i.name, i.sha256],
+      row: this.instrumentRow(font, file, i),
+    }))
+    const body = element("tbody")
+    const table = element("table", { className: "instruments" }, body)
+    const show = (query: string) => {
+      const found = rows.filter((r) => matches(query, r.texts))
+      body.replaceChildren(...found.map((r) => r.row))
+      return found.length
+    }
+    if (title === undefined) return { node: table, show }
+
+    const count = element("span", { className: "group-count" })
+    const details = element(
+      "details",
+      { className: "group", ontoggle: stopIfHidden },
+      element("summary", {}, title, count),
+      table,
+    )
+    let openBefore: boolean | null = null
+    return {
+      node: details,
+      show: (query) => {
+        const found = show(query)
+        count.textContent = this.number(found)
+        // A search shows what it found, and leaves the groups as they were
+        if (query) {
+          openBefore ??= details.open
+          details.open = true
+        } else if (openBefore !== null) {
+          details.open = openBefore
+          openBefore = null
+        }
+        return found
+      },
+    }
   }
 
   private instrumentRow(font: Font, file: FontFile, i: Instrument) {
