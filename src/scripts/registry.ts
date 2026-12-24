@@ -37,7 +37,8 @@ export interface Instrument {
   size: number
   sha256: string
   isDrum: boolean
-  /** In the original SoundFont. It is 0 in the file of the instrument. */
+  /** Both in the original SoundFont. They are 0 in the file of the instrument. */
+  bank: number
   program: number
 }
 

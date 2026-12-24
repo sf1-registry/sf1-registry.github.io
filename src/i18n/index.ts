@@ -1,3 +1,4 @@
+import type { CategoryId } from "../scripts/categories"
 import type { Feature, Platform } from "./apps"
 import en from "./en"
 import ja from "./ja"
@@ -92,6 +93,7 @@ export interface Messages {
     instruments: string
     /** {count} is replaced */
     instrumentCount: string
+    categories: Record<CategoryId, string>
     searchInstruments: string
     copy: string
     copyHash: string

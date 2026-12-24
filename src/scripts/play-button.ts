@@ -32,9 +32,13 @@ export function stopPlaying() {
   active?.controller.abort()
 }
 
-/** Stops an instrument that a search has hidden, because its button is gone too. */
+/** Stops an instrument that is hidden now, because its button is hidden too. */
 export function stopIfHidden() {
-  if (active && !active.button.isConnected) stopPlaying()
+  if (!active) return
+  const { button } = active
+  if (!button.isConnected || button.closest("details:not([open])")) {
+    stopPlaying()
+  }
 }
 
 /** Loads and plays the instrument. While it does, the same button stops it. */
