@@ -5,6 +5,8 @@ export default {
   htmlLang: "zh-Hans",
   nav: {
     home: "sf1",
+    soundfonts: "SoundFont 列表",
+    usage: "使用方法",
     protocol: "协议",
     registry: "注册表",
     apps: "支持的应用",
@@ -15,20 +17,47 @@ export default {
   footer: "sf1 是一个开放项目。格式不属于任何人，任何人都可以运营注册表。",
   siteSource: "本网站的 GitHub 仓库",
   registrySource: "注册表的 GitHub 仓库",
-  notOpen:
-    "注册表仍在准备中，npm 上还没有 SoundFont。这里的示例展示的是开放之后的用法。",
   home: {
-    title: "sf1：用名称指定 SoundFont 音色",
+    title: "sf1：把 SoundFont 拆成一件件乐器",
     description:
-      "用一行文本记录乐曲使用了哪个 SoundFont 音色，并提供可以查找音色的公共注册表。",
-    headline: "多年以后，你的乐曲依然是同样的声音",
-    lead: "MIDI 文件记录了要演奏哪些音符，却没有记录乐曲是用哪个 SoundFont 制作的。sf1 为每条音轨加上一行文本来说明这一点，并提供一个公共注册表，让任何软件都能找到对应的音色。",
-    demoLabel: "打开乐曲时会发生什么",
-    found: "找到文件时",
-    foundText: "哈希值一致，因此通道 1 使用的正是制作乐曲时的那个文件。",
-    missing: "文件已经消失时",
-    missingText:
-      "名称仍然保存在乐曲里。软件会先用相近的 General MIDI 音色播放，说明缺少什么，并让你选择替代音色。",
+      "sf1 把 SoundFont 按乐器拆分成单独的文件，并为每件乐器取一个可以写进乐曲的名称。",
+    headline: "把 SoundFont 拆成一件件乐器",
+    lead: "SoundFont 通常是一个包含数百件乐器的大文件。sf1 把它按乐器拆分成小文件，并为每件乐器取一个可以写进乐曲的名称。这样，一首乐曲可以用这个 SoundFont 的钢琴，配上另一个 SoundFont 的鼓，多年以后仍能找到同样的声音。",
+    figure: {
+      before: "普通的 SoundFont",
+      after: "同一个 SoundFont 在 sf1 中是 {count} 个文件",
+      caption:
+        "一首包含钢琴、贝斯和鼓的乐曲只需要其中三个文件，共 {used}，而不是 {original}：",
+    },
+    differencesTitle: "与普通 SoundFont 的区别",
+    differencesIntro:
+      "拆分后的每个文件仍然是完整的 SoundFont，格式为 SF2 或 SF3。改变的是使用的单位。",
+    differencesHead: ["", "普通的 SoundFont", "sf1"],
+    differences: [
+      [
+        "一个文件包含",
+        "整套音色，往往有 128 个 General MIDI 音色甚至更多",
+        "一件乐器或一套鼓",
+      ],
+      ["使用三个音色时", "加载整套音色", "加载三个小文件"],
+      [
+        "组合不同的 SoundFont 时",
+        "加载多套音色，或者编辑合并成新的一套",
+        "每件乐器都从你喜欢的 SoundFont 中选取",
+      ],
+      [
+        "乐曲中保存的信息",
+        "音色库和音色编号，换一个 SoundFont 就是另一种声音",
+        "每件乐器的名称和哈希值",
+      ],
+      [
+        "想再次得到同样的声音时",
+        "要知道当时用的是哪个 SoundFont，并找到那个文件",
+        "按乐曲中写的名称和哈希值查找",
+      ],
+    ],
+    popularTitle: "热门 SoundFont",
+    popularMore: "查看全部 SoundFont",
     lineTitle: "这一行写了什么",
     lineIntro: "它作为普通的 MIDI 文本事件，保存在乐曲文件里。",
     parts: [
@@ -43,7 +72,7 @@ export default {
         text: "SoundFont 和音色的名称。人们可以用它搜索，也可以用它向别人询问。",
       },
       {
-        code: "@sha256:3d1418e4…0b93",
+        code: "@sha256:b7280ac8…89f9",
         name: "哈希值",
         text: "软件用它来确认某个文件是否正是乐曲所指的文件。",
       },
@@ -54,22 +83,6 @@ export default {
       },
     ],
     lineMore: "阅读协议",
-    stepsTitle: "软件如何查找音色",
-    steps: [
-      {
-        title: "你自己的收藏",
-        text: "已经拥有的文件无需联网即可使用，无论它来自哪里。",
-      },
-      {
-        title: "你选择的注册表",
-        text: "列表中的第一个是 sf1。你可以添加其他注册表，也可以停用 sf1。",
-      },
-      {
-        title: "由你来决定",
-        text: "如果哪里都没有这个文件，软件会显示它的名称，并列出相似的音色。",
-      },
-    ],
-    stepsMore: "查看全部规则",
     useTitle: "接下来看什么",
     uses: [
       {
@@ -80,9 +93,9 @@ export default {
       },
       {
         title: "开发软件",
-        text: "了解如何读写引用、查找文件，以及处理找不到的文件。",
-        link: "阅读协议",
-        page: "protocol",
+        text: "提供用 JavaScript、Python、Rust 和 C 加载乐器的示例。",
+        link: "查看示例",
+        page: "usage",
       },
       {
         title: "分享 SoundFont",
@@ -91,6 +104,62 @@ export default {
         page: "registry",
       },
     ],
+  },
+  soundfonts: {
+    title: "SoundFont 列表",
+    description:
+      "搜索 sf1 官方注册表中的 SoundFont，查看热门内容，并获取单件乐器。",
+    intro:
+      "这里是官方注册表中的 SoundFont。打开其中一个，可以查看里面的乐器、下载文件，或者复制写进乐曲的名称。",
+    loading: "正在加载列表",
+    noScript: "显示列表需要 JavaScript。npm 包 @sf1/index 中也有同样的数据。",
+    failed: "无法加载列表。请检查网络连接，然后重试。",
+    retry: "重试",
+    empty: "注册表刚刚起步，目前还没有 SoundFont。",
+    submit: "查看提交方法",
+    unknown: "注册表中没有这个名称的 SoundFont。",
+    back: "返回全部 SoundFont",
+    search: "搜索",
+    searchHint: "名称、作者或许可证",
+    order: "排序",
+    orders: { popular: "最热门", newest: "最新", name: "名称" },
+    count: "SoundFont：{count} 个",
+    nothing: "没有找到匹配的内容。请减少或更换关键词。",
+    official: "官方",
+    officialNote: "维护者已确认这个文件与名称相符。",
+    id: "在 sf1 中的名称",
+    edition: "版本",
+    author: "作者",
+    license: "许可证",
+    copyright: "版权声明",
+    submitter: "提交者",
+    date: "添加日期",
+    packageVersion: "npm 包",
+    requests: "30 天内的请求次数",
+    requestsNote:
+      "热门程度是最近 30 天内 jsDelivr 上该 SoundFont 文件的请求次数，不包括其他镜像。",
+    files: "这个名称下的文件",
+    instruments: "乐器",
+    instrumentCount: "乐器：{count} 件",
+    searchInstruments: "搜索乐器",
+    referenceNote: "“复制引用”会复制乐曲中为这件乐器保存的那一行文本。",
+    copy: "复制引用",
+    copied: "已复制",
+    copyFailed: "无法复制",
+    download: "下载",
+  },
+  usage: {
+    javascript:
+      "spessasynth_lib 使用 Web Audio 在浏览器中播放 SoundFont。在 Node.js 等浏览器以外的环境中，可以使用同系列的 spessasynth_core。",
+    python:
+      "TinySoundFont 可以直接通过扬声器播放，也可以用 generate() 获取波形数据。",
+    rust: "OxiSynth 完全用 Rust 编写。要读取 SF3 文件，需要启用它的 sf3 功能。这个示例会生成一个 WAV 文件。",
+    c: "FluidSynth 是广泛使用的 SoundFont 合成器，许多其他语言也有它的绑定。在 C++ 中用法相同。",
+    notYet:
+      "注册表中还没有 SoundFont，因此示例中的地址目前无法使用。它们展示的是开放之后的用法。",
+    lookupTitle: "根据引用查找文件",
+    lookup:
+      "注册表按照哈希值的前两位分成多个小的 JSON 文件。示例使用 JavaScript，任何能处理 HTTPS 和 JSON 的语言都可以这样做。",
   },
   apps: {
     empty: "目前还没有收录应用",

@@ -11,9 +11,6 @@ importers:
       '@fontsource-variable/archivo':
         specifier: ^5.3.1
         version: 5.3.1
-      '@fontsource/dotgothic16':
-        specifier: ^5.3.2
-        version: 5.3.2
       astro:
         specifier: ^7.5.3
         version: 7.5.3(@types/node@22.20.8)(yaml@2.9.1)
@@ -340,9 +337,6 @@ packages:
 
   '@fontsource-variable/archivo@5.3.1':
     resolution: {integrity: sha512-kslyKExv7f1/M2puYDcNKh7cqWIBkkjKguP4cX2luuXuAW4Ogzz9DFvm6g8p92sozdTBUaxum0KNyrLvZt+DYg==}
-
-  '@fontsource/dotgothic16@5.3.2':
-    resolution: {integrity: sha512-/znrDde1YLdTGgNzNqil6l1sbMrUCPTBaNK5xCP9w+GBUDbbUvnWqviQi/Zh9iARNZvI2D3Fv+YgtzoEkGI/+g==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -1973,8 +1967,6 @@ snapshots:
       tslib: 2.9.1
 
   '@fontsource-variable/archivo@5.3.1': {}
-
-  '@fontsource/dotgothic16@5.3.2': {}
 
   '@img/colour@1.1.0':
     optional: true

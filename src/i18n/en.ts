@@ -5,6 +5,8 @@ export default {
   htmlLang: "en",
   nav: {
     home: "sf1",
+    soundfonts: "SoundFonts",
+    usage: "Usage",
     protocol: "Protocol",
     registry: "Registry",
     apps: "Apps",
@@ -16,21 +18,47 @@ export default {
     "sf1 is an open project. The format belongs to nobody, and anybody can run a registry.",
   siteSource: "This website on GitHub",
   registrySource: "The registry on GitHub",
-  notOpen:
-    "The registry is being set up and has no SoundFonts on npm yet. The examples show how it will work.",
   home: {
-    title: "sf1: SoundFont instruments by name",
+    title: "sf1: SoundFonts, one instrument at a time",
     description:
-      "One line of text that says which SoundFont instrument a song was made with, and a public registry to find it in.",
-    headline: "Your song, with the same sounds, years from now",
-    lead: "A MIDI file says which notes to play, but not which SoundFont they were written for. sf1 adds that as one line of text per track, and a public registry where any program can find the sound.",
-    demoLabel: "What happens when a song is opened",
-    found: "The file is found",
-    foundText:
-      "The hash matches, so channel 1 plays the exact file that the song was made with.",
-    missing: "The file is gone",
-    missingText:
-      "The names are still in the song. The program plays a similar General MIDI sound, says what is missing, and lets you choose a substitute.",
+      "sf1 splits SoundFonts into one file per instrument, and gives every one of them a name that songs can store.",
+    headline: "SoundFonts, one instrument at a time",
+    lead: "A SoundFont is usually one large file with hundreds of instruments. sf1 splits it into one small file per instrument, and gives each one a name that a song can store. So a song can use a piano from one SoundFont and drums from another, and still find the same sounds years later.",
+    figure: {
+      before: "An ordinary SoundFont",
+      after: "The same SoundFont in sf1: {count} files",
+      caption:
+        "A song with piano, bass and drums needs three of the files, {used} instead of {original}:",
+    },
+    differencesTitle: "What is different",
+    differencesIntro:
+      "Every file is still a complete SoundFont, in the SF2 or SF3 format. What changes is the unit.",
+    differencesHead: ["", "Ordinary SoundFont", "sf1"],
+    differences: [
+      [
+        "One file has",
+        "A whole bank, often all 128 General MIDI sounds and more",
+        "One instrument or drum kit",
+      ],
+      ["To play three sounds", "Load the whole bank", "Load three small files"],
+      [
+        "To mix SoundFonts",
+        "Load several banks, or edit a new one together",
+        "Take each instrument from the SoundFont you like",
+      ],
+      [
+        "The song stores",
+        "Bank and program numbers, which mean another sound in another SoundFont",
+        "The name and the hash of each instrument",
+      ],
+      [
+        "To get the same sound again",
+        "Know which SoundFont it was, and find that file",
+        "Look up what is written in the song",
+      ],
+    ],
+    popularTitle: "Popular SoundFonts",
+    popularMore: "See all SoundFonts",
     lineTitle: "What the line says",
     lineIntro:
       "It is stored in the song itself, as an ordinary MIDI text event.",
@@ -46,7 +74,7 @@ export default {
         text: "SoundFont and instrument. People can search for it, and ask others for it.",
       },
       {
-        code: "@sha256:3d1418e4…0b93",
+        code: "@sha256:b7280ac8…89f9",
         name: "The hash",
         text: "Tells a program whether a file is exactly the one that the song means.",
       },
@@ -57,22 +85,6 @@ export default {
       },
     ],
     lineMore: "Read the protocol",
-    stepsTitle: "How a program finds the sound",
-    steps: [
-      {
-        title: "In your own collection",
-        text: "A file you already have works without a network, wherever it came from.",
-      },
-      {
-        title: "In the registries you chose",
-        text: "sf1 is the first one in the list. You can add others or turn it off.",
-      },
-      {
-        title: "With your help",
-        text: "If nobody has the file, the program shows its names and offers similar sounds.",
-      },
-    ],
-    stepsMore: "See all the rules",
     useTitle: "Where to go next",
     uses: [
       {
@@ -83,9 +95,9 @@ export default {
       },
       {
         title: "Write software",
-        text: "Read and write references, look up files, and handle the missing ones.",
-        link: "Read the protocol",
-        page: "protocol",
+        text: "Load an instrument in JavaScript, Python, Rust or C.",
+        link: "See the examples",
+        page: "usage",
       },
       {
         title: "Share a SoundFont",
@@ -94,6 +106,65 @@ export default {
         page: "registry",
       },
     ],
+  },
+  soundfonts: {
+    title: "SoundFonts",
+    description:
+      "Search the SoundFonts in the official sf1 registry, see the most popular ones, and get single instruments.",
+    intro:
+      "These are the SoundFonts in the official registry. Open one to see its instruments, download them, or copy their names for a song.",
+    loading: "Loading the list",
+    noScript:
+      "The list needs JavaScript. The data is also in the npm package @sf1/index.",
+    failed:
+      "The list could not be loaded. Check your connection, and try again.",
+    retry: "Try again",
+    empty: "The registry has just started and has no SoundFonts yet.",
+    submit: "How to submit one",
+    unknown: "There is no SoundFont with this name in the registry.",
+    back: "Back to all SoundFonts",
+    search: "Search",
+    searchHint: "Name, author or license",
+    order: "Order",
+    orders: { popular: "Most popular", newest: "Newest", name: "Name" },
+    count: "SoundFonts: {count}",
+    nothing: "Nothing matches. Try fewer or other words.",
+    official: "Official",
+    officialNote: "Maintainers found this file to be what its name says.",
+    id: "Name in sf1",
+    edition: "Edition",
+    author: "Author",
+    license: "License",
+    copyright: "Copyright",
+    submitter: "Submitted by",
+    date: "Added",
+    packageVersion: "npm package",
+    requests: "Requests in 30 days",
+    requestsNote:
+      "Popularity is the number of requests for files of a SoundFont on jsDelivr in the last 30 days. Other mirrors are not counted.",
+    files: "Files under this name",
+    instruments: "Instruments",
+    instrumentCount: "Instruments: {count}",
+    searchInstruments: "Search instruments",
+    referenceNote:
+      "“Copy reference” copies the line that a song stores for this instrument.",
+    copy: "Copy reference",
+    copied: "Copied",
+    copyFailed: "Could not copy",
+    download: "Download",
+  },
+  usage: {
+    javascript:
+      "spessasynth_lib plays SoundFonts in the browser with Web Audio. Its sister library spessasynth_core does the same without a browser, for example in Node.js.",
+    python:
+      "TinySoundFont plays on the speakers, or gives you the samples with generate().",
+    rust: "OxiSynth is written in Rust only. It reads SF3 files if you turn on its sf3 feature. This example writes a WAV file.",
+    c: "FluidSynth is a widely used SoundFont synthesizer, and has bindings for many other languages. This works the same in C++.",
+    notYet:
+      "The registry has no SoundFonts yet, so the addresses in the examples do not work today. They show how it will be.",
+    lookupTitle: "Finding the file of a reference",
+    lookup:
+      "The registry has a small JSON file for each first two digits of a hash. This example is in JavaScript, but any language can do the same with HTTPS and JSON.",
   },
   apps: {
     empty: "No app is listed yet",

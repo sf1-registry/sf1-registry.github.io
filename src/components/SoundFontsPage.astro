@@ -1,0 +1,22 @@
+---
+import { type Locale, messages } from "../i18n"
+import Layout from "../layouts/Layout.astro"
+import FontBrowser from "./FontBrowser.astro"
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = messages[locale].soundfonts
+---
+
+<Layout
+  locale={locale}
+  page="soundfonts"
+  title={`${t.title} | sf1`}
+  description={t.description}
+>
+  <h1>{t.title}</h1>
+  <FontBrowser locale={locale} />
+</Layout>

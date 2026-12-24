@@ -2,12 +2,13 @@
 import { getEntry, render } from "astro:content"
 import { type Locale, messages } from "../i18n"
 import Layout from "../layouts/Layout.astro"
-import { isRegistryOpen, newAppUrl } from "../site"
+import { newAppUrl } from "../site"
 import AppList from "./AppList.astro"
+import Examples from "./Examples.astro"
 
 interface Props {
   locale: Locale
-  page: "protocol" | "registry" | "apps"
+  page: "usage" | "protocol" | "registry" | "apps"
 }
 
 const { locale, page } = Astro.props
@@ -25,12 +26,8 @@ const { title, description } = entry.data
 >
   <h1>{title}</h1>
   {page === "apps" && <AppList locale={locale} />}
-  {
-    page === "registry" && !isRegistryOpen && (
-      <p class="note">{messages[locale].notOpen}</p>
-    )
-  }
   <div class="prose"><Content /></div>
+  {page === "usage" && <Examples locale={locale} />}
   {
     page === "apps" && (
       <p>

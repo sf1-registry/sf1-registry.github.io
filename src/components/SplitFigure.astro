@@ -1,0 +1,116 @@
+---
+// One SoundFont as one file, and as one file per instrument, both to scale.
+// The sizes are the real ones of A320U, split with version 1 of the splitter.
+import sizes from "../data/a320u-sizes.json"
+import type { Messages } from "../i18n"
+
+interface Props {
+  t: Messages["home"]["figure"]
+}
+
+interface Cell {
+  id: string
+  size: number
+  x: number
+  y: number
+  width: number
+  height: number
+}
+
+const { t } = Astro.props
+const originalSize = 9698968
+const usedIds = ["acoustic-piano", "slap-bass-1", "standard"]
+
+const entries = Object.entries(sizes).sort((a, b) => b[1] - a[1])
+const total = entries.reduce((sum, [, size]) => sum + size, 0)
+const used = entries.filter(([id]) => usedIds.includes(id))
+const usedSize = used.reduce((sum, [, size]) => sum + size, 0)
+
+/** Halves the list by size until every file has its own rectangle. */
+function layOut(
+  items: [string, number][],
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+): Cell[] {
+  const [first] = items
+  if (!first) return []
+  if (items.length === 1) {
+    return [{ id: first[0], size: first[1], x, y, width, height }]
+  }
+  const sum = items.reduce((s, [, size]) => s + size, 0)
+  let count = 1
+  let part = first[1]
+  while (
+    count < items.length - 1 &&
+    part + (items[count]?.[1] ?? 0) / 2 < sum / 2
+  ) {
+    part += items[count]?.[1] ?? 0
+    count++
+  }
+  const ratio = part / sum
+  const head = items.slice(0, count)
+  const tail = items.slice(count)
+  return width >= height
+    ? [
+        ...layOut(head, x, y, width * ratio, height),
+        ...layOut(tail, x + width * ratio, y, width * (1 - ratio), height),
+      ]
+    : [
+        ...layOut(head, x, y, width, height * ratio),
+        ...layOut(tail, x, y + height * ratio, width, height * (1 - ratio)),
+      ]
+}
+
+const cells = layOut(entries, 0, 0, 160, 100)
+const megabytes = (bytes: number) => `${(bytes / 1e6).toFixed(1)} MB`
+const kilobytes = (bytes: number) => `${Math.round(bytes / 1000)} KB`
+---
+
+<figure class="split">
+  <div class="halves">
+    <div class="half" style={`--size: ${originalSize / 1e6}`}>
+      <h3>{t.before}</h3>
+      <div class="whole">
+        <span>A320U.sf2</span>
+        <span>{megabytes(originalSize)}</span>
+      </div>
+    </div>
+    <div class="half" style={`--size: ${total / 1e6}`}>
+      <h3>{t.after.replace("{count}", String(entries.length))}</h3>
+      <svg
+        viewBox="0 0 160 100"
+        preserveAspectRatio="none"
+        role="img"
+        aria-label={t.after.replace("{count}", String(entries.length))}
+      >
+        {
+          cells.map((cell) => (
+            <rect
+              x={cell.x.toFixed(2)}
+              y={cell.y.toFixed(2)}
+              width={cell.width.toFixed(2)}
+              height={cell.height.toFixed(2)}
+              class:list={{ used: usedIds.includes(cell.id) }}
+            >
+              <title>{`${cell.id}, ${kilobytes(cell.size)}`}</title>
+            </rect>
+          ))
+        }
+      </svg>
+    </div>
+  </div>
+  <figcaption>
+    <p>{t.caption.replace("{used}", kilobytes(usedSize)).replace("{original}", megabytes(originalSize))}</p>
+    <ul>
+      {
+        used.map(([id, size]) => (
+          <li>
+            <code>{id}</code> {kilobytes(size)}
+          </li>
+        ))
+      }
+    </ul>
+  </figcaption>
+</figure>

@@ -6,19 +6,13 @@ description: SoundFontの音色を集めた公開レジストリsf1と、ファ�
 
 sf1のレジストリは、SoundFontを音色ごとの小さなファイルに分けて、npmで公開します。ファイルは、jsDelivrやunpkgなどのnpmのミラーから配信されます。最初から選ばれている標準のレジストリですが、ほかのレジストリも使えます。
 
-## JavaScriptで音色を使う
+## 音色を探す
 
-```js
-import { instruments } from "https://cdn.jsdelivr.net/npm/@sf1/soundfonts@1.12.0/index.js"
+[SoundFont一覧](/ja/soundfonts/)で、レジストリのSoundFontと中の音色を検索できます。プログラムから使う例は[使い方](/ja/usage/)にあります。
 
-const { url, metadataUrl } = instruments["acoustic-piano"]
-const metadata = await (await fetch(metadataUrl)).json()
-const soundFont = await (await fetch(url)).arrayBuffer()
-```
+レジストリには、音色ごとに2つのファイルがあります。
 
-`@sf1/soundfonts`は1つのバージョンに1つのSoundFontが入っているので、バージョン番号でSoundFontを選びます。音色ごとに2つのファイルがあります。
-
-- その音色だけを入れた完全なSoundFont(SF2またはSF3)。どのシンセサイザーでも使えます。
+- その音色だけを入れた完全なSoundFont(SF2またはSF3)。形式に対応したシンセサイザーなら、どれでも使えます。
 - ゾーン、エンベロープ、サンプルを書いたJSON。JavaScriptでSoundFontを解析する必要がありません。
 
 各項目の説明は[format.md](https://github.com/sf1-registry/soundfonts/blob/main/docs/format.md)(英語)にあります。

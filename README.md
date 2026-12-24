@@ -35,7 +35,7 @@ specification itself is in the
 [registry repository](https://github.com/sf1-registry/soundfonts/tree/main/docs). If this
 website differs from it, the specification is right.
 
-When the first SoundFont is on npm, set `isRegistryOpen` in `src/site.ts` to `true`.
+When the first SoundFont is on npm, set in `src/site.ts` to `true`.
 
 ## Development
 

@@ -5,6 +5,8 @@ export default {
   htmlLang: "ja",
   nav: {
     home: "sf1",
+    soundfonts: "SoundFont一覧",
+    usage: "使い方",
     protocol: "プロトコル",
     registry: "レジストリ",
     apps: "対応アプリ",
@@ -16,21 +18,51 @@ export default {
     "sf1はオープンなプロジェクトです。形式は誰のものでもなく、レジストリは誰でも運営できます。",
   siteSource: "このサイトのGitHub",
   registrySource: "レジストリのGitHub",
-  notOpen:
-    "レジストリは準備中で、npmにはまだSoundFontがありません。ここにある例は、公開後の使い方を示したものです。",
   home: {
-    title: "sf1: SoundFontの音色を名前で指す",
+    title: "sf1: SoundFontを、楽器ひとつずつ",
     description:
-      "曲がどのSoundFontの音色で作られたかを示す1行のテキストと、その音色を探せる公開レジストリです。",
-    headline: "作った曲を、何年後も同じ音で",
-    lead: "MIDIファイルには、どの音符を鳴らすかは書いてあっても、どのSoundFontで作ったかは書いてありません。sf1は、それをトラックごとに1行のテキストで書き残す形式と、どのソフトからでも音色を探せる公開レジストリです。",
-    demoLabel: "曲を開いたときの動き",
-    found: "ファイルが見つかったとき",
-    foundText:
-      "ハッシュが一致するので、チャンネル1は曲を作ったときとまったく同じファイルで鳴ります。",
-    missing: "ファイルが消えていたとき",
-    missingText:
-      "名前は曲の中に残っています。ソフトは近いGeneral MIDIの音で鳴らしながら、何が足りないかを伝え、代わりの音を選べるようにします。",
+      "sf1はSoundFontを楽器ごとのファイルに分け、曲に書き残せる名前を1つずつ付けます。",
+    headline: "SoundFontを、楽器ひとつずつ",
+    lead: "SoundFontはふつう、何百もの楽器が入った1つの大きなファイルです。sf1はそれを楽器ごとの小さなファイルに分け、曲に書き残せる名前を付けます。ピアノはこのSoundFont、ドラムは別のSoundFontという曲が作れて、何年たっても同じ音を探し出せます。",
+    figure: {
+      before: "普通のSoundFont",
+      after: "同じSoundFontをsf1で分けると{count}ファイル",
+      caption:
+        "ピアノ、ベース、ドラムの曲なら、必要なのは3つだけです。{original}ではなく{used}で済みます。",
+    },
+    differencesTitle: "普通のSoundFontとの違い",
+    differencesIntro:
+      "分けたあとのファイルも、SF2またはSF3形式の完全なSoundFontです。変わるのは、扱う単位です。",
+    differencesHead: ["", "普通のSoundFont", "sf1"],
+    differences: [
+      [
+        "1つのファイルに入るもの",
+        "音源一式。General MIDIの128音色以上が入っていることも多い",
+        "楽器またはドラムキット1つ",
+      ],
+      [
+        "3つの音を使うには",
+        "一式をまるごと読み込む",
+        "小さなファイルを3つ読み込む",
+      ],
+      [
+        "SoundFontを組み合わせるには",
+        "いくつも読み込むか、編集して1つにまとめる",
+        "楽器ごとに好きなSoundFontから選ぶ",
+      ],
+      [
+        "曲に残る情報",
+        "バンクとプログラムの番号。SoundFontが変わると別の音になる",
+        "楽器ごとの名前とハッシュ",
+      ],
+      [
+        "同じ音をもう一度鳴らすには",
+        "どのSoundFontだったかを思い出し、そのファイルを探す",
+        "曲に書いてある名前とハッシュで探す",
+      ],
+    ],
+    popularTitle: "人気のSoundFont",
+    popularMore: "すべてのSoundFontを見る",
     lineTitle: "1行に書いてあること",
     lineIntro:
       "曲のファイルの中に、普通のMIDIテキストイベントとして保存します。",
@@ -46,7 +78,7 @@ export default {
         text: "SoundFontと音色の名前です。人が検索したり、誰かに尋ねたりできます。",
       },
       {
-        code: "@sha256:3d1418e4…0b93",
+        code: "@sha256:b7280ac8…89f9",
         name: "ハッシュ",
         text: "曲が指しているファイルそのものかどうかを、ソフトが確かめるためのものです。",
       },
@@ -57,22 +89,6 @@ export default {
       },
     ],
     lineMore: "プロトコルを読む",
-    stepsTitle: "ソフトが音色を探す順番",
-    steps: [
-      {
-        title: "手元のコレクション",
-        text: "すでに持っているファイルなら、どこで手に入れたものでも、ネットワークなしで使えます。",
-      },
-      {
-        title: "自分で選んだレジストリ",
-        text: "一覧の最初にはsf1が入っています。ほかのレジストリを足すことも、sf1を外すこともできます。",
-      },
-      {
-        title: "使う人の判断",
-        text: "どこにもなければ、ソフトが名前を表示し、似た音を候補として出します。",
-      },
-    ],
-    stepsMore: "すべての規則を見る",
     useTitle: "次に読むページ",
     uses: [
       {
@@ -83,9 +99,9 @@ export default {
       },
       {
         title: "ソフトを作る",
-        text: "参照の読み書き、ファイルの探し方、見つからないときの扱いを説明しています。",
-        link: "プロトコルを読む",
-        page: "protocol",
+        text: "JavaScript、Python、Rust、Cで楽器を読み込む例があります。",
+        link: "使い方を見る",
+        page: "usage",
       },
       {
         title: "SoundFontを公開する",
@@ -94,6 +110,64 @@ export default {
         page: "registry",
       },
     ],
+  },
+  soundfonts: {
+    title: "SoundFont一覧",
+    description:
+      "sf1公式レジストリのSoundFontを検索し、人気のものを見たり、楽器をひとつずつ入手したりできます。",
+    intro:
+      "公式レジストリにあるSoundFontの一覧です。開くと、中の楽器を見て、ダウンロードしたり、曲に書く名前をコピーしたりできます。",
+    loading: "一覧を読み込んでいます",
+    noScript:
+      "一覧の表示にはJavaScriptが必要です。同じデータはnpmパッケージ@sf1/indexにもあります。",
+    failed:
+      "一覧を読み込めませんでした。接続を確かめて、もう一度試してください。",
+    retry: "もう一度読み込む",
+    empty: "レジストリは始まったばかりで、まだSoundFontがありません。",
+    submit: "投稿の方法を見る",
+    unknown: "この名前のSoundFontはレジストリにありません。",
+    back: "すべてのSoundFontに戻る",
+    search: "検索",
+    searchHint: "名前、作者、ライセンス",
+    order: "並び順",
+    orders: { popular: "人気順", newest: "新しい順", name: "名前順" },
+    count: "SoundFont: {count}件",
+    nothing: "見つかりませんでした。言葉を減らすか、変えてみてください。",
+    official: "公式",
+    officialNote: "名前どおりのファイルだと、メンテナーが確かめています。",
+    id: "sf1での名前",
+    edition: "版",
+    author: "作者",
+    license: "ライセンス",
+    copyright: "著作権表示",
+    submitter: "投稿者",
+    date: "追加日",
+    packageVersion: "npmパッケージ",
+    requests: "30日間の取得回数",
+    requestsNote:
+      "人気は、直近30日間にjsDelivrでSoundFontのファイルが取得された回数です。ほかのミラーは含みません。",
+    files: "この名前のファイル",
+    instruments: "楽器",
+    instrumentCount: "楽器: {count}件",
+    searchInstruments: "楽器を検索",
+    referenceNote: "「参照をコピー」で、曲に保存する1行をコピーできます。",
+    copy: "参照をコピー",
+    copied: "コピーしました",
+    copyFailed: "コピーできませんでした",
+    download: "ダウンロード",
+  },
+  usage: {
+    javascript:
+      "spessasynth_libは、ブラウザのWeb AudioでSoundFontを鳴らすライブラリです。Node.jsなどブラウザの外では、姉妹ライブラリのspessasynth_coreが使えます。",
+    python:
+      "TinySoundFontは、スピーカーで鳴らすことも、generate()で波形を受け取ることもできます。",
+    rust: "OxiSynthはRustだけで書かれています。SF3を読むには、sf3機能を有効にします。この例はWAVファイルを書き出します。",
+    c: "FluidSynthは、広く使われているSoundFontシンセサイザーで、ほかの多くの言語からも使えます。C++でも同じように書けます。",
+    notYet:
+      "レジストリにはまだSoundFontがないので、例のアドレスは今は使えません。公開後の使い方を示しています。",
+    lookupTitle: "参照からファイルを探す",
+    lookup:
+      "レジストリには、ハッシュの先頭2桁ごとに小さなJSONファイルがあります。例はJavaScriptですが、HTTPSとJSONを扱える言語なら同じことができます。",
   },
   apps: {
     empty: "掲載中のアプリはまだありません",

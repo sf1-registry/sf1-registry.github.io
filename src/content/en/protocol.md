@@ -9,8 +9,8 @@ A reference is one line of text that tells a program which instrument a song was
 ## The reference
 
 ```
-sf1:a320u/acoustic-piano@sha256:3d1418e4…0b93
-sf1:@sha256:3d1418e4…0b93?title=Harp&font=Minecraft%20Pack
+sf1:a320u/acoustic-piano@sha256:b7280ac8…89f9
+sf1:@sha256:b7280ac8…89f9?title=Harp&font=Minecraft%20Pack
 ```
 
 The first form names an instrument in a registry. The second one is for a file from your own collection. The examples shorten the hash, but a real reference always has all 64 digits.
@@ -32,7 +32,7 @@ Read references strictly: refuse what does not match the grammar, repair nothing
 Write the reference as a text event (`FF 01`), followed by a space and the MIDI channel from 1 to 16:
 
 ```
-sf1:a320u/acoustic-piano@sha256:3d1418e4…0b93 channel=1
+sf1:a320u/acoustic-piano@sha256:b7280ac8…89f9 channel=1
 ```
 
 - The event acts like a program change: the channel plays this instrument from there on.

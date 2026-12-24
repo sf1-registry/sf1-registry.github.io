@@ -9,8 +9,8 @@ description: 曲がSoundFontの音色を名前で指す方法と、ソフトが�
 ## 参照の書き方
 
 ```
-sf1:a320u/acoustic-piano@sha256:3d1418e4…0b93
-sf1:@sha256:3d1418e4…0b93?title=Harp&font=Minecraft%20Pack
+sf1:a320u/acoustic-piano@sha256:b7280ac8…89f9
+sf1:@sha256:b7280ac8…89f9?title=Harp&font=Minecraft%20Pack
 ```
 
 1つ目はレジストリにある音色、2つ目は手元のコレクションにあるファイルを指す書き方です。例ではハッシュを省略していますが、実際の参照には必ず64桁すべてを書きます。
@@ -32,7 +32,7 @@ sf1:@sha256:3d1418e4…0b93?title=Harp&font=Minecraft%20Pack
 テキストイベント(`FF 01`)に参照を書き、空白を1つ入れて、MIDIチャンネルを1から16で付けます。
 
 ```
-sf1:a320u/acoustic-piano@sha256:3d1418e4…0b93 channel=1
+sf1:a320u/acoustic-piano@sha256:b7280ac8…89f9 channel=1
 ```
 
 - プログラムチェンジと同じように働き、その位置からチャンネルの音色が変わります。

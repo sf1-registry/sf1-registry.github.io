@@ -2,9 +2,6 @@ export const siteRepository =
   "https://github.com/sf1-registry/sf1-registry.github.io"
 export const registryRepository = "https://github.com/sf1-registry/soundfonts"
 
-/** Set to true when the first SoundFont is on npm. Removes the notes that say it is not. */
-export const isRegistryOpen = false
-
 const exampleApp = `{
   "name": "My Sequencer",
   "url": "https://example.com",
