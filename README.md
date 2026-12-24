@@ -39,6 +39,9 @@ website differs from it, the specification is right.
 The list of SoundFonts is not in this repository. The browser loads it from `@sf1/index`, and the
 numbers behind "popular" from the jsDelivr API.
 
+The play buttons use [spessasynth_lib](https://github.com/spessasus/spessasynth_lib) (Apache-2.0). It
+only loads after the first click, because it is large.
+
 The code on the pages for developers is in `src/examples`. Run an example before you change it.
 
 ## Development

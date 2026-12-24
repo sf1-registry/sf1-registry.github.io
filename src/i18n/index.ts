@@ -96,6 +96,10 @@ export interface Messages {
     copyHash: string
     copied: string
     download: string
+    play: string
+    stop: string
+    cancel: string
+    playFailed: string
   }
   developers: {
     overview: string

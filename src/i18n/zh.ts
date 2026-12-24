@@ -142,6 +142,10 @@ export default {
     copyHash: "复制哈希值",
     copied: "已复制",
     download: "下载",
+    play: "播放",
+    stop: "停止",
+    cancel: "取消",
+    playFailed: "无法播放，请重试",
   },
   developers: {
     overview: "概览",

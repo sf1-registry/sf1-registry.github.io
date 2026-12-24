@@ -25,15 +25,20 @@ export interface Font {
 
 export interface Manifest {
   copyright: string
-  instruments: {
-    id: string
-    name: string
-    format: "sf2" | "sf3"
-    file: string
-    size: number
-    sha256: string
-    isDrum: boolean
-  }[]
+  instruments: Instrument[]
+}
+
+export interface Instrument {
+  id: string
+  name: string
+  format: "sf2" | "sf3"
+  file: string
+  /** In bytes */
+  size: number
+  sha256: string
+  isDrum: boolean
+  /** In the original SoundFont. It is 0 in the file of the instrument. */
+  program: number
 }
 
 async function getJson<T>(url: string): Promise<T> {
@@ -68,8 +73,9 @@ export async function loadFonts(): Promise<Font[]> {
   return fonts
 }
 
-export const fontFileUrl = (packageVersion: string, file: string) =>
-  `${cdns[0]}@sf1/soundfonts@${packageVersion}/${file}`
+/** The same file on each CDN */
+export const fontFileUrls = (packageVersion: string, file: string) =>
+  cdns.map((cdn) => `${cdn}@sf1/soundfonts@${packageVersion}/${file}`)
 
 export const loadManifest = (packageVersion: string) =>
   getPackageFile<Manifest>(`@sf1/soundfonts@${packageVersion}/manifest.json`)
