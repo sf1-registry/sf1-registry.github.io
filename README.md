@@ -1,6 +1,7 @@
 # sf1 website
 
-The website of [sf1](https://github.com/sf1-registry/soundfonts), in English, Japanese and
+[soundfont.one](https://soundfont.one/), the website of
+[sf1](https://github.com/sf1-registry/soundfonts), in English, Japanese and
 Simplified Chinese: the protocol, the registry, and the apps that support it.
 
 ## Adding an app
