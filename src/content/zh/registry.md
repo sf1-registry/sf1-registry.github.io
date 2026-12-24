@@ -17,6 +17,8 @@ sf1 注册表把 SoundFont 拆分成每件乐器一个文件，并发布到 npm�
 
 JSON 的字段说明见 [format.md](https://github.com/sf1-registry/soundfonts/blob/main/docs/format.md)（英文）。
 
+SoundFont 列表和乐器列表也可以用 JSON 获取。地址和字段见 [Registry API](/zh/developers/registry-api/)。
+
 ## 提交 SoundFont
 
 只要许可证允许任何人再分发修改后的版本，就可以提交，即使 SoundFont 是别人制作的。如果其中有录自游戏、商业音源或硬件的声音，则需要权利人的许可。

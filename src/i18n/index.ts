@@ -23,6 +23,7 @@ export const topicIds = [
   "rust",
   "c",
   "other-languages",
+  "registry-api",
   "lookup",
 ] as const
 export type TopicId = (typeof topicIds)[number]

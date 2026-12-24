@@ -17,6 +17,8 @@ Each instrument has two files:
 
 [format.md](https://github.com/sf1-registry/soundfonts/blob/main/docs/format.md) describes the fields of the JSON file.
 
+You can also get the lists of SoundFonts and instruments as JSON. See the [Registry API](/developers/registry-api/) for the addresses and fields.
+
 ## Submitting a SoundFont
 
 You can submit a SoundFont, including one made by someone else, if its license lets anyone redistribute modified copies. If it has sounds recorded from games, commercial libraries or hardware, you need permission from the rights holder.

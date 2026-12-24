@@ -20,11 +20,7 @@ const { locale, topic } = Astro.props
 const t = messages[locale].developers
 
 const entryId =
-  topic === undefined
-    ? "developers"
-    : topic === "other-languages"
-      ? topic
-      : undefined
+  topic === undefined ? "developers" : topic in t.texts ? undefined : topic
 const entry = entryId && (await getEntry("pages", `${locale}/${entryId}`))
 if (entryId && !entry) throw new Error(`No text for ${locale}/${entryId}`)
 const Content = entry ? (await render(entry)).Content : undefined

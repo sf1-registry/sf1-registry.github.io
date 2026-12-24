@@ -3,6 +3,7 @@ import instruments from "./examples/instruments.js?raw"
 import javascript from "./examples/javascript.js?raw"
 import lookup from "./examples/lookup.js?raw"
 import python from "./examples/python.py?raw"
+import registryApi from "./examples/registry-api.js?raw"
 import rust from "./examples/rust.rs?raw"
 import type { TopicId } from "./i18n"
 
@@ -35,6 +36,7 @@ export const examples: Partial<Record<TopicId, string>> = {
   python,
   rust,
   c,
+  "registry-api": registryApi,
   lookup,
 }
 

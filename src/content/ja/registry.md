@@ -17,6 +17,8 @@ sf1のレジストリは、SoundFontを楽器ごとのファイルに分けてnp
 
 JSONの項目は[format.md](https://github.com/sf1-registry/soundfonts/blob/main/docs/format.md)(英語)で説明しています。
 
+SoundFontや楽器の一覧もJSONで取得できます。アドレスと項目は[Registry API](/ja/developers/registry-api/)を見てください。
+
 ## SoundFontを投稿する
 
 改変したものを誰でも再配布できるライセンスなら、自分が作ったSoundFontでなくても投稿できます。ゲーム、市販の音源、ハードウェアから録った音が入っている場合は、権利者の許可が必要です。

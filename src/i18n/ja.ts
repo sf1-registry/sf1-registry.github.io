@@ -155,6 +155,7 @@ export default {
       rust: "Rust",
       c: "C, C++",
       "other-languages": "そのほかの言語",
+      "registry-api": "Registry API",
       lookup: "ハッシュからファイルを探す",
     },
     texts: {

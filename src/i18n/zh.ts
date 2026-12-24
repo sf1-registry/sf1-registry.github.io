@@ -151,6 +151,7 @@ export default {
       rust: "Rust",
       c: "C, C++",
       "other-languages": "其他语言",
+      "registry-api": "Registry API",
       lookup: "根据哈希值查找文件",
     },
     texts: {
