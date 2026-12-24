@@ -12,8 +12,8 @@ export function element<K extends keyof HTMLElementTagNameMap>(
 const iconPaths = {
   copy: "M5.5 5.5v-3h8v8h-3m-8-5h8v8h-8z",
   check: "m2.5 8.5 3.5 3.5 7.5-8",
-  play: "M5.75 4.25v7.5l6-3.75z",
-  stop: "M5 5h6v6h-6z",
+  play: "M5 3.5v9l7.5-4.5z",
+  stop: "M4.5 4.5h7v7h-7z",
 }
 
 export function icon(name: keyof typeof iconPaths): SVGSVGElement {
