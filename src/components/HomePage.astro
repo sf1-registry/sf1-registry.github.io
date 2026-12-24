@@ -2,7 +2,6 @@
 import { type Locale, messages, pagePath } from "../i18n"
 import Layout from "../layouts/Layout.astro"
 import FontBrowser from "./FontBrowser.astro"
-import SplitFigure from "./SplitFigure.astro"
 
 interface Props {
   locale: Locale
@@ -18,7 +17,6 @@ const [, ordinary, split] = t.differencesHead
     <h1>{t.headline}</h1>
     <p class="lead">{t.lead}</p>
   </div>
-  <SplitFigure t={t.figure} />
 
   <section class="block">
     <h2>{t.differencesTitle}</h2>

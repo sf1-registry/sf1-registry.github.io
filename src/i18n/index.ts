@@ -32,8 +32,6 @@ export interface Messages {
     description: string
     headline: string
     lead: string
-    /** {count}, {used} and {original} are replaced */
-    figure: { before: string; after: string; caption: string }
     differencesTitle: string
     differencesIntro: string
     /** What is compared, an ordinary SoundFont, sf1 */

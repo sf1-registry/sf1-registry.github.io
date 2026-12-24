@@ -24,12 +24,6 @@ export default {
       "sf1はSoundFontを楽器ごとのファイルに分け、曲に書き残せる名前を1つずつ付けます。",
     headline: "SoundFontを、楽器ひとつずつ",
     lead: "SoundFontはふつう、何百もの楽器が入った1つの大きなファイルです。sf1はそれを楽器ごとの小さなファイルに分け、曲に書き残せる名前を付けます。ピアノはこのSoundFont、ドラムは別のSoundFontという曲が作れて、何年たっても同じ音を探し出せます。",
-    figure: {
-      before: "普通のSoundFont",
-      after: "同じSoundFontをsf1で分けると{count}ファイル",
-      caption:
-        "ピアノ、ベース、ドラムの曲なら、必要なのは3つだけです。{original}ではなく{used}で済みます。",
-    },
     differencesTitle: "普通のSoundFontとの違い",
     differencesIntro:
       "分けたあとのファイルも、SF2またはSF3形式の完全なSoundFontです。変わるのは、扱う単位です。",
@@ -42,8 +36,8 @@ export default {
       ],
       [
         "3つの音を使うには",
-        "一式をまるごと読み込む",
-        "小さなファイルを3つ読み込む",
+        "一式をまるごと読み込む。A320Uなら9.7 MB",
+        "小さなファイルを3つ読み込む。A320Uのピアノ、ベース、ドラムなら337 KB",
       ],
       [
         "SoundFontを組み合わせるには",

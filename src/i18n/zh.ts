@@ -23,12 +23,6 @@ export default {
       "sf1 把 SoundFont 按乐器拆分成单独的文件，并为每件乐器取一个可以写进乐曲的名称。",
     headline: "把 SoundFont 拆成一件件乐器",
     lead: "SoundFont 通常是一个包含数百件乐器的大文件。sf1 把它按乐器拆分成小文件，并为每件乐器取一个可以写进乐曲的名称。这样，一首乐曲可以用这个 SoundFont 的钢琴，配上另一个 SoundFont 的鼓，多年以后仍能找到同样的声音。",
-    figure: {
-      before: "普通的 SoundFont",
-      after: "同一个 SoundFont 在 sf1 中是 {count} 个文件",
-      caption:
-        "一首包含钢琴、贝斯和鼓的乐曲只需要其中三个文件，共 {used}，而不是 {original}：",
-    },
     differencesTitle: "与普通 SoundFont 的区别",
     differencesIntro:
       "拆分后的每个文件仍然是完整的 SoundFont，格式为 SF2 或 SF3。改变的是使用的单位。",
@@ -39,7 +33,11 @@ export default {
         "整套音色，往往有 128 个 General MIDI 音色甚至更多",
         "一件乐器或一套鼓",
       ],
-      ["使用三个音色时", "加载整套音色", "加载三个小文件"],
+      [
+        "使用三个音色时",
+        "加载整套音色，A320U 为 9.7 MB",
+        "加载三个小文件，A320U 的钢琴、贝斯和鼓共 337 KB",
+      ],
       [
         "组合不同的 SoundFont 时",
         "加载多套音色，或者编辑合并成新的一套",

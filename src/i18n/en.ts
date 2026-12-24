@@ -24,12 +24,6 @@ export default {
       "sf1 splits SoundFonts into one file per instrument, and gives every one of them a name that songs can store.",
     headline: "SoundFonts, one instrument at a time",
     lead: "A SoundFont is usually one large file with hundreds of instruments. sf1 splits it into one small file per instrument, and gives each one a name that a song can store. So a song can use a piano from one SoundFont and drums from another, and still find the same sounds years later.",
-    figure: {
-      before: "An ordinary SoundFont",
-      after: "The same SoundFont in sf1: {count} files",
-      caption:
-        "A song with piano, bass and drums needs three of the files, {used} instead of {original}:",
-    },
     differencesTitle: "What is different",
     differencesIntro:
       "Every file is still a complete SoundFont, in the SF2 or SF3 format. What changes is the unit.",
@@ -40,7 +34,11 @@ export default {
         "A whole bank, often all 128 General MIDI sounds and more",
         "One instrument or drum kit",
       ],
-      ["To play three sounds", "Load the whole bank", "Load three small files"],
+      [
+        "To play three sounds",
+        "Load the whole bank: 9.7 MB for A320U",
+        "Load three small files: 337 KB for piano, bass and drums of A320U",
+      ],
       [
         "To mix SoundFonts",
         "Load several banks, or edit a new one together",
