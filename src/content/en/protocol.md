@@ -1,74 +1,74 @@
 ---
 
 title: Protocol
-description: How a song names its SoundFont instruments, and how programs read, write and look up those names.
+description: How to record SoundFont instruments in a MIDI file, and how an app finds the files.
 ---
 
-A reference is one line of text that tells a program which instrument a song was made with. This page is an overview. The full specification is in English: [reference.md](https://github.com/sf1-registry/soundfonts/blob/main/docs/reference.md).
+An sf1 reference is one line of text that says which instrument a song uses. This page covers the main points. The full specification is [reference.md](https://github.com/sf1-registry/soundfonts/blob/main/docs/reference.md).
 
 ## The reference
 
 ```
-sf1:a320u/acoustic-piano@sha256:b7280ac8…89f9
-sf1:@sha256:b7280ac8…89f9?title=Harp&font=Minecraft%20Pack
+sf1:fluidr3/harp@sha256:e2f6e24…
+sf1:@sha256:e2f6e24…?title=Harp&font=FluidR3_GM
 ```
 
-The first form names an instrument in a registry. The second one is for a file from your own collection. The examples shorten the hash, but a real reference always has all 64 digits.
+Both lines mean the harp of Fluid R3. The first is for an instrument in a registry. The second is for a SoundFont that you split on your own computer. The hash is shortened here. A real reference has all 64 digits.
 
-| Part     | Required                   | Meaning                                                                                   |
-| -------- | -------------------------- | ----------------------------------------------------------------------------------------- |
-| `sha256` | Yes                        | The hash of the SoundFont file with this one instrument, in lower-case hexadecimal digits |
-| Path     | No                         | What a registry calls it: SoundFont, slash, instrument                                    |
-| `title`  | Without a path             | The name of the instrument, in any language                                               |
-| `font`   | Recommended without a path | The name of the SoundFont or pack, as people would ask for it                             |
-| `from`   | No                         | The name of the registry that the path is from, if it is not sf1                          |
+| Part     | Required                   | Content                                                                 |
+| -------- | -------------------------- | ----------------------------------------------------------------------- |
+| `sha256` | Yes                        | The hash of the instrument's file, in lower-case hexadecimal            |
+| Path     | No                         | Its name in the registry, written as `soundfont/instrument`             |
+| `title`  | Without a path             | The name of the instrument, in any language                             |
+| `font`   | Recommended without a path | The name of the SoundFont, as other people would recognize it           |
+| `from`   | No                         | The name of the registry, if the path is from a registry other than sf1 |
 
-The hash and the names have different jobs. The hash tells a program whether it has the same file. The names let people find the sound when that file is gone.
+Apps use the hash to check that they have the same file. If no copy of that file is left, people can search by name.
 
-Read references strictly: refuse what does not match the grammar, repair nothing, and ignore parameters that you do not know.
+If a reference does not match the grammar, reject it and do not try to repair it. Ignore parameters you do not know.
 
 ## In MIDI files
 
-Write the reference as a text event (`FF 01`), followed by a space and the MIDI channel from 1 to 16:
+Write the reference as a text event (`FF 01`). Add a space and the MIDI channel, from 1 to 16:
 
 ```
-sf1:a320u/acoustic-piano@sha256:b7280ac8…89f9 channel=1
+sf1:fluidr3/harp@sha256:e2f6e24… channel=1
 ```
 
-- The event acts like a program change: the channel plays this instrument from there on.
-- Put it at the start of the track.
-- Always write normal bank and program changes with a similar General MIDI sound too, for programs that do not know sf1.
+- Put the event at the start of the track.
+- Like a program change, it switches the instrument of the channel from that point on.
+- Always write bank and program changes too, for apps that do not support sf1. Pick a similar General MIDI sound.
 
 ## Finding the file
 
-1. Look for the hash in the local collection.
-2. Look for it in the registries that the user has chosen, in their order.
-3. If nobody has it, play the General MIDI sound and help the user to find a substitute.
+1. Look for the hash among the files on the user's computer.
+2. If it is not there, try the user's registries from top to bottom.
+3. If no registry has it, play a General MIDI sound and let the user choose a substitute.
 
-Compute the SHA-256 of every file you find. If it differs, the file is not the one that the song means.
+Compute the SHA-256 of the file you found and compare it with the reference. If they differ, do not use the file.
 
-## When a sound is missing
+## When an instrument is missing
 
-This is normal, and a slightly different sound is much better than none.
+With old songs, or songs from other people, you will sometimes not find the file. Play the song anyway, even if it sounds a little different.
 
-- Say the names, not only the hash: "Harp from Minecraft Pack is missing".
-- Offer similar sounds, and let the user listen and choose.
-- Remember the choice for this hash, so that it works in every song.
-- Keep the reference in the song. The next person may have the original.
+- Show the names in the message, for example "Harp from FluidR3_GM is missing".
+- Suggest similar instruments, and let the user listen before choosing.
+- Remember the choice for that hash and use it in other songs too.
+- Keep the original reference in the song. The next person to open it may have the file.
 
 ## Safety
 
-Songs come from strangers, so a song must not be able to choose a server or pass off another sound as the original.
+Users will open MIDI files from strangers, so follow these rules.
 
-- A reference never contains an address, and only the user adds a registry.
-- Always show a substitute as one.
-- Show names from a song as plain text. They are claims, not proof of origin.
-- A matching hash does not make a file harmless. Read SoundFonts with limits of size and memory.
+- A reference cannot contain a URL. Only the user can add a registry.
+- When a substitute is playing, say so.
+- Show names from a reference as plain text. Anyone can write any name, so a name does not prove where a file came from.
+- A file with the right hash can still be harmful. Limit the size and memory you use to read it.
 
-## Implementing it
+## Resources for implementers
 
-- [reference.ts](https://github.com/sf1-registry/soundfonts/blob/main/src/reference.ts) is an implementation in TypeScript without dependencies.
-- [reference-vectors.json](https://github.com/sf1-registry/soundfonts/blob/main/test/reference-vectors.json) has valid and invalid examples for tests in any language.
-- [registries.md](https://github.com/sf1-registry/soundfonts/blob/main/docs/registries.md) describes how to look up a file, and how to run a registry.
+- [reference.ts](https://github.com/sf1-registry/soundfonts/blob/main/src/reference.ts): TypeScript code that reads and writes references, with no dependencies.
+- [reference-vectors.json](https://github.com/sf1-registry/soundfonts/blob/main/test/reference-vectors.json): valid and invalid references, for tests in any language.
+- [registries.md](https://github.com/sf1-registry/soundfonts/blob/main/docs/registries.md): how to look up a file, and how to run a registry.
 
-When your app works with sf1, [add it to the list](/apps/).
+When your app supports sf1, [add it to the list](/apps/).

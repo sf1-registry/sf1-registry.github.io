@@ -5,7 +5,6 @@ const cdnApi = "https://data.jsdelivr.com/v1"
 
 export interface FontFile {
   sourceSha256: string
-  isOfficial: boolean
   owner: string
   edition?: string
   acceptedAt: string

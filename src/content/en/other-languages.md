@@ -1,16 +1,16 @@
 ---
 
 title: Other languages
-description: Libraries for other languages, and what they can read.
+description: SoundFont libraries for Dart, C#, Go and Swift, and the formats they read.
 ---
 
-FluidSynth is the safe choice for a language that is not listed: it reads both formats, and most languages can call a C library.
+If your language is not in the table, try FluidSynth. It is a C library that reads both SF2 and SF3, and you can call it from many languages.
 
-| Language      | Library                                                  | What to know                                                                                                     |
-| ------------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Dart, Flutter | [soundfont_kit](https://pub.dev/packages/soundfont_kit)  | Reads SF2 and SF3 according to its documentation. We have not tried it.                                          |
-| C#            | [MeltySynth](https://github.com/sinshu/meltysynth)       | Only SF2. It refuses SF3 files.                                                                                  |
-| Go            | [go-meltysynth](https://github.com/sinshu/go-meltysynth) | Only SF2. It opens SF3 files without an error, but cannot decode their samples.                                  |
-| Swift         | AVAudioUnitSampler                                       | For SF2. Apple treats SF3 as a [request for a future release](https://developer.apple.com/forums/thread/829733). |
+| Language      | Library                                                  | Formats                                                                                                                 |
+| ------------- | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Dart, Flutter | [soundfont_kit](https://pub.dev/packages/soundfont_kit)  | SF2 and SF3, according to its documentation. We have not tested it.                                                     |
+| C#            | [MeltySynth](https://github.com/sinshu/meltysynth)       | SF2 only. SF3 files give an error.                                                                                      |
+| Go            | [go-meltysynth](https://github.com/sinshu/go-meltysynth) | SF2 only. SF3 files open without an error, but it cannot decode their samples.                                          |
+| Swift         | AVAudioUnitSampler                                       | SF2. On Apple's forum, SF3 support is treated as a [feature request](https://developer.apple.com/forums/thread/829733). |
 
-Do you know a better library? [Suggest it on GitHub](https://github.com/sf1-registry/sf1-registry.github.io/issues).
+If you know a better library, tell us in a [GitHub issue](https://github.com/sf1-registry/sf1-registry.github.io/issues).

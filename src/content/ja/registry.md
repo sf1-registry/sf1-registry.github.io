@@ -1,42 +1,42 @@
 ---
 
 title: レジストリ
-description: SoundFontの音色を集めた公開レジストリsf1と、ファイルの使い方、SoundFontの投稿方法です。
+description: sf1のレジストリにあるファイルの使い方と、SoundFontの投稿方法です。
 ---
 
-sf1のレジストリは、SoundFontを音色ごとの小さなファイルに分けて、npmで公開します。ファイルは、jsDelivrやunpkgなどのnpmのミラーから配信されます。最初から選ばれている標準のレジストリですが、ほかのレジストリも使えます。
+sf1のレジストリは、SoundFontを楽器ごとのファイルに分けてnpmで公開しています。npmのファイルを配信するjsDelivrやunpkgから、ログインせずにダウンロードできます。
 
-## 音色を探す
+## 楽器を探す
 
-[SoundFont一覧](/ja/soundfonts/)で、レジストリのSoundFontと中の音色を検索できます。プログラムから使う例は[開発者向けページ](/ja/developers/)にあります。
+[SoundFont一覧](/ja/soundfonts/)で検索できます。プログラムから読み込むコードは[開発者向けページ](/ja/developers/)にあります。
 
-レジストリには、音色ごとに2つのファイルがあります。
+楽器ごとに、次の2つのファイルがあります。
 
-- その音色だけを入れた完全なSoundFont(SF2またはSF3)。形式に対応したシンセサイザーなら、どれでも使えます。
-- ゾーン、エンベロープ、サンプルを書いたJSON。JavaScriptでSoundFontを解析する必要がありません。
+- 楽器が1つだけ入ったSoundFont(SF2またはSF3)。
+- ゾーン、エンベロープ、サンプルの情報を書いたJSON。JavaScriptでSoundFontを解析せずに使えます。
 
-各項目の説明は[format.md](https://github.com/sf1-registry/soundfonts/blob/main/docs/format.md)(英語)にあります。
+JSONの項目は[format.md](https://github.com/sf1-registry/soundfonts/blob/main/docs/format.md)(英語)で説明しています。
 
 ## SoundFontを投稿する
 
-改変したものを誰でも再配布できるライセンスのSoundFontなら投稿できます。ゲーム、市販の音源、ハードウェアから取った音には、権利者の許可が必要です。
+改変したものを誰でも再配布できるライセンスなら、自分が作ったSoundFontでなくても投稿できます。ゲーム、市販の音源、ハードウェアから録った音が入っている場合は、権利者の許可が必要です。
 
-1. [レジストリのリポジトリ](https://github.com/sf1-registry/soundfonts)を手元に取得し、ツールをインストールします。
-2. SoundFont、作者、ライセンスを指定して`pnpm sf1 submit`を実行します。手元でファイルを検査し、プルリクエストを作ります。
-3. プログラムがプルリクエストを検査し、SoundFontを公開します。問題があれば、コメントで理由を知らせます。
+1. [レジストリのリポジトリ](https://github.com/sf1-registry/soundfonts)をクローンし、ツールをインストールします。
+2. SoundFont、作者、ライセンスを指定して`pnpm sf1 submit`を実行します。ファイルの検査が終わると、プルリクエストができます。
+3. プルリクエストは自動で検査され、問題がなければSoundFontが公開されます。問題があれば、理由がコメントに書かれます。
 
-コマンドの全体と条件は[CONTRIBUTING.md](https://github.com/sf1-registry/soundfonts/blob/main/CONTRIBUTING.md)(英語)にあります。
+コマンドの書き方と投稿の条件は[CONTRIBUTING.md](https://github.com/sf1-registry/soundfonts/blob/main/CONTRIBUTING.md)(英語)にあります。
 
-公開できないSoundFontには`pnpm sf1 split`を使ってください。同じ形式のファイルを手元に作るだけで、どこにも送信しません。
+再配布できないSoundFontは、`pnpm sf1 split`で分けて自分だけで使えます。ファイルは手元のパソコンに保存され、外部には送信されません。
 
 ## 名前
 
-SoundFontは`a320u`のような短い名前を1つ持ち、最初に投稿した人がその名前を使えます。名前は、本物であることの証明ではありません。名前どおりのものだとメンテナーが確かめたファイルには、公式の印が付きます。
+SoundFontには`fluidr3`のような短い名前を付けます。同じ名前は1つしか使えず、先に投稿した人のものになります。投稿した人がSoundFontの作者とは限りません。作者とライセンスは、それぞれのページで確認してください。
 
-曲はハッシュでファイルを見つけるので、名前の持ち主が変わっても曲の音は変わりません。規則は[names.md](https://github.com/sf1-registry/soundfonts/blob/main/docs/names.md)(英語)にあります。
+名前の持ち主が変わっても、曲は同じ音で鳴ります。アプリは名前ではなくハッシュでファイルを探すからです。名前の規則は[names.md](https://github.com/sf1-registry/soundfonts/blob/main/docs/names.md)(英語)にあります。
 
 ## ほかのレジストリ
 
-レジストリは静的ファイルの置き場で、誰でも公開できます。アプリはレジストリの一覧を持ち、ユーザーが変更できます。アプリはすべてのファイルのハッシュを確かめるので、ミラーを特別に信頼する必要はありません。
+レジストリは、決まった形式のファイルを置いたウェブサーバーです。誰でも作れます。レジストリを選べるアプリなら、ユーザーが追加して使えます。
 
-いつかsf1がなくなっても、誰かが同じファイルを別の場所で公開すれば、昔の曲からも見つけられます。運営方法は[registries.md](https://github.com/sf1-registry/soundfonts/blob/main/docs/registries.md)(英語)にあります。
+sf1のレジストリがなくなっても、誰かが同じファイルを別の場所で公開すれば、昔の曲で使ったファイルをハッシュで探せます。レジストリの作り方は[registries.md](https://github.com/sf1-registry/soundfonts/blob/main/docs/registries.md)(英語)にあります。
