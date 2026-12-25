@@ -25,7 +25,7 @@ export type CategoryId = (typeof categoryIds)[number]
 
 const programsPerGroup = 8
 /** General MIDI 2 has its drum kits here */
-const drumBank = 120
+export const drumBank = 120
 /** Roland GS has the sounds of the MT-32 here, in an order of their own */
 const mt32Bank = 127
 /** Of 128. Some General MIDI SoundFonts lack a few. */

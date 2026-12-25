@@ -1,6 +1,7 @@
+import { SoundBankLoader } from "spessasynth_core"
 import { WorkletSynthesizer } from "spessasynth_lib"
 import processorUrl from "spessasynth_lib/dist/spessasynth_processor.min.js?url"
-import { phraseFor } from "./phrase"
+import { type KeySamples, phraseFor } from "./phrase"
 import type { Instrument } from "./registry"
 
 interface PlayOptions {
@@ -47,13 +48,15 @@ export class Player {
     signal.throwIfAborted()
     try {
       await this.context.resume()
+      // Before the synthesizer takes the file
+      const samples = samplesOf(file)
       // The same name replaces the instrument before
       await this.synth.soundBankManager.addSoundBank(file, "instrument")
       await this.synth.isReady
       signal.throwIfAborted()
       this.volume.gain.setValueAtTime(1, this.context.currentTime)
       onStart()
-      await playPhrase(this.synth, instrument, signal)
+      await playPhrase(this.synth, instrument, samples, signal)
     } finally {
       await this.stop()
     }
@@ -70,14 +73,33 @@ export class Player {
   }
 }
 
+const velocity = 100
+
+/** The file has one instrument */
+function samplesOf(file: ArrayBuffer): KeySamples {
+  const { presets } = SoundBankLoader.fromArrayBuffer(file, {
+    sampleData: false,
+  })
+  const keys = Array.from({ length: 128 }, (_, key) => key)
+  return new Map(
+    keys
+      .map((key) => {
+        const voices = presets[0]?.getVoiceParameters(key, velocity) ?? []
+        return [key, new Set(voices.map((v) => v.sample))] as const
+      })
+      .filter(([, samples]) => samples.size > 0),
+  )
+}
+
 async function playPhrase(
   synth: WorkletSynthesizer,
   instrument: Instrument,
+  samples: KeySamples,
   signal: AbortSignal,
 ) {
   const channel = instrument.isDrum ? 9 : 0
   synth.programChange(channel, 0)
-  const events = phraseFor(instrument)
+  const events = phraseFor(instrument, samples)
     .flatMap(({ key, start, end }) => [
       { key, time: start, isOn: true },
       { key, time: end, isOn: false },
@@ -88,7 +110,7 @@ async function playPhrase(
   for (const { key, time, isOn } of events) {
     await wait(time - now, signal)
     now = time
-    if (isOn) synth.noteOn(channel, key, 100)
+    if (isOn) synth.noteOn(channel, key, velocity)
     else synth.noteOff(channel, key)
   }
 
