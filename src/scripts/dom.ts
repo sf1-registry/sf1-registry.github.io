@@ -9,6 +9,24 @@ export function element<K extends keyof HTMLElementTagNameMap>(
   return node
 }
 
+/**
+ * Text with its web addresses as links. A link shows the whole address, so it cannot
+ * pretend to lead elsewhere, and search engines are told that strangers wrote it.
+ */
+export function linked(text: string): DocumentFragment {
+  const fragment = document.createDocumentFragment()
+  // The address is at the odd places, and does not end with punctuation
+  const parts = text.split(/(https?:\/\/[^\s<>"]*[^\s<>"'.,;:!?)\]])/i)
+  parts.forEach((part, i) => {
+    fragment.append(
+      i % 2 === 1 && URL.canParse(part)
+        ? element("a", { href: part, rel: "nofollow ugc" }, part)
+        : part,
+    )
+  })
+  return fragment
+}
+
 const iconPaths = {
   copy: "M5.5 5.5v-3h8v8h-3m-8-5h8v8h-8z",
   check: "m2.5 8.5 3.5 3.5 7.5-8",
