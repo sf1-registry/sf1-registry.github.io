@@ -14,6 +14,7 @@ export const pageIds = [
   "protocol",
   "registry",
   "apps",
+  "news",
 ] as const
 export type PageId = (typeof pageIds)[number]
 
@@ -114,6 +115,9 @@ export interface Messages {
     instrumentsTitle: string
     instruments: string
   }
+  news: {
+    description: string
+  }
   apps: {
     empty: string
     emptyText: string
@@ -129,9 +133,10 @@ export const messages: Record<Locale, Messages> = { en, ja, zh }
 export function pagePath(
   locale: Locale,
   page: PageId,
-  topic?: TopicId,
+  /** A page below this one: a topic for developers, or a news post */
+  child?: string,
 ): string {
   const prefix = locale === "en" ? "/" : `/${locale}/`
   if (page === "home") return prefix
-  return topic ? `${prefix}${page}/${topic}/` : `${prefix}${page}/`
+  return child ? `${prefix}${page}/${child}/` : `${prefix}${page}/`
 }

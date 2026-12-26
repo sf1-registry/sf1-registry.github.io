@@ -10,6 +10,7 @@ export default {
     protocol: "协议",
     registry: "注册表",
     apps: "支持的应用",
+    news: "新闻",
   },
   navLabel: "主导航",
   languageLabel: "语言",
@@ -193,6 +194,9 @@ export default {
     instrumentsTitle: "查看 SoundFont 的内容",
     instruments:
       "注册表中的 SoundFont 可以作为 JavaScript 模块导入，其中有乐器列表以及每件乐器的哈希值和 URL。",
+  },
+  news: {
+    description: "关于 sf1 的公告。",
   },
   apps: {
     empty: "目前还没有支持的应用",

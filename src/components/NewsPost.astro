@@ -1,0 +1,36 @@
+---
+import { getEntry, render } from "astro:content"
+import type { Locale } from "../i18n"
+import { formatDate } from "../i18n/date"
+import Layout from "../layouts/Layout.astro"
+
+interface Props {
+  locale: Locale
+  post: string
+}
+
+const { locale, post } = Astro.props
+const entry = await getEntry("news", `${locale}/${post}`)
+if (!entry) throw new Error(`No text for news/${locale}/${post}`)
+const { Content } = await render(entry)
+const { title, description, date, author } = entry.data
+---
+
+<Layout
+  locale={locale}
+  page="news"
+  child={post}
+  title={`${title} | sf1`}
+  description={description}
+  type="article"
+>
+  <article class="post">
+    <h1>{title}</h1>
+    <p class="byline">
+      <time datetime={date.toISOString().slice(0, 10)}>
+        {formatDate(locale, date)}
+      </time> · {author}
+    </p>
+    <div class="prose"><Content /></div>
+  </article>
+</Layout>
