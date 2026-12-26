@@ -18,9 +18,11 @@ signal runs in the browser and has its own SoundFont synth. Ten years on, its us
 
 Meanwhile, the community on signal's Discord had started sharing SoundFonts as well as songs, as separate things. MIDI records bank and program numbers, with no standard way to say which SoundFont they refer to. There was still no way to share a MIDI file that would sound the same for the person receiving it.
 
-What makes MIDI wonderful is that anyone can look inside a song and play around with it, changing the instruments or the speed, without knowing anything about music. My own life in music began that way: speeding up and slowing down game music in XG Player, then placing notes in Cherry, a MIDI sequencer, by copying what I saw others do. After that came an electric guitar, friends, a number of CD releases, and music for games. Open source opens up to people through tinkering in the same way. I wanted anyone who opens a MIDI file to be able to start tinkering with the sounds its author chose.
+What makes MIDI wonderful is that anyone can look inside a song and play around with it, changing the instruments or the speed, without knowing anything about music. My own life in music began that way: speeding up and slowing down game music in XG Player, then placing notes in Cherry, a MIDI sequencer, by copying what I saw others do. After that came an electric guitar, friends, a number of CD releases, and music for games. Open source opens up to people through tinkering in the same way.
 
-SoundFonts have problems of their own. They typically bundle many instruments into one enormous binary (Fluid R3 is 148 MB), and there is no de facto standard for combining several of them in a single song.
+There is a wide gap, though, between people who have started playing with MIDI and producers who work with a DAW and real instruments. The first wall is the belief that MIDI sounds cheap and isn't the real thing. People who discover SoundFonts learn to use things like high-quality piano sounds, and they get over that wall. But that experience is rarely shared.
+
+I came to think that swapping SoundFonts stays a bit of fun, or a step along the way, because there is no de facto standard for managing SoundFonts together with MIDI and combining several of them in one song. It doesn't help that a typical SoundFont bundles many instruments into one enormous binary (148 MB for Fluid R3), which is unwieldy to keep with a song. So I split SoundFonts by instrument and made them something a MIDI file can reference.
 
 ## What sf1 consists of
 
