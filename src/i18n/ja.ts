@@ -10,6 +10,7 @@ export default {
     protocol: "プロトコル",
     registry: "レジストリ",
     apps: "対応アプリ",
+    news: "ニュース",
   },
   navLabel: "メイン",
   languageLabel: "言語",
@@ -197,6 +198,9 @@ export default {
     instrumentsTitle: "SoundFontの中身を調べる",
     instruments:
       "レジストリのSoundFontはJavaScriptのモジュールとしても読み込めます。楽器の一覧と、それぞれのハッシュとURLが入っています。",
+  },
+  news: {
+    description: "sf1についてのお知らせです。",
   },
   apps: {
     empty: "対応アプリはまだありません",

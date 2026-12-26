@@ -1,7 +1,10 @@
 ---
+import { getCollection } from "astro:content"
 import ContentPage from "../components/ContentPage.astro"
 import DeveloperPage from "../components/DeveloperPage.astro"
 import HomePage from "../components/HomePage.astro"
+import NewsPage from "../components/NewsPage.astro"
+import NewsPost from "../components/NewsPost.astro"
 import SoundFontsPage from "../components/SoundFontsPage.astro"
 import {
   type Locale,
@@ -17,24 +20,30 @@ interface Props {
   locale: Locale
   page: PageId
   topic?: TopicId
+  post?: string
 }
 
-export function getStaticPaths() {
+export async function getStaticPaths() {
+  // Every post has a file with the same name in each language
+  const posts = (await getCollection("news"))
+    .filter((entry) => entry.id.startsWith("en/"))
+    .map((entry) => entry.id.slice("en/".length))
   const pages: Omit<Props, "locale">[] = [
     ...pageIds.map((page) => ({ page })),
     ...topicIds.map((topic) => ({ page: "developers" as const, topic })),
+    ...posts.map((post) => ({ page: "news" as const, post })),
   ]
   return locales.flatMap((locale) =>
-    pages.map(({ page, topic }) => ({
+    pages.map(({ page, topic, post }) => ({
       params: {
-        path: pagePath(locale, page, topic).slice(1, -1) || undefined,
+        path: pagePath(locale, page, topic ?? post).slice(1, -1) || undefined,
       },
-      props: { locale, page, topic },
+      props: { locale, page, topic, post },
     })),
   )
 }
 
-const { locale, page, topic } = Astro.props
+const { locale, page, topic, post } = Astro.props
 ---
 
 {
@@ -44,6 +53,12 @@ const { locale, page, topic } = Astro.props
     <SoundFontsPage locale={locale} />
   ) : page === "developers" ? (
     <DeveloperPage locale={locale} topic={topic} />
+  ) : page === "news" ? (
+    post ? (
+      <NewsPost locale={locale} post={post} />
+    ) : (
+      <NewsPage locale={locale} />
+    )
   ) : (
     <ContentPage locale={locale} page={page} />
   )

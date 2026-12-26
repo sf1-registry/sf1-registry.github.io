@@ -11,6 +11,16 @@ const pages = defineCollection({
   schema: z.strictObject({ title: z.string(), description: z.string() }),
 })
 
+const news = defineCollection({
+  loader: glob({ pattern: "*/*.md", base: "src/news" }),
+  schema: z.strictObject({
+    title: z.string(),
+    description: z.string(),
+    date: z.date(),
+    author: z.string(),
+  }),
+})
+
 const apps = defineCollection({
   loader: glob({ pattern: "*.json", base: "apps" }),
   schema: z.strictObject({
@@ -27,4 +37,4 @@ const apps = defineCollection({
   }),
 })
 
-export const collections = { pages, apps }
+export const collections = { pages, news, apps }

@@ -10,6 +10,7 @@ export default {
     protocol: "Protocol",
     registry: "Registry",
     apps: "Apps",
+    news: "News",
   },
   navLabel: "Main",
   languageLabel: "Language",
@@ -197,6 +198,9 @@ export default {
     instrumentsTitle: "See what a SoundFont contains",
     instruments:
       "You can import a SoundFont from the registry as a JavaScript module. It has the list of instruments with their hashes and URLs.",
+  },
+  news: {
+    description: "Announcements about sf1.",
   },
   apps: {
     empty: "No apps yet",
