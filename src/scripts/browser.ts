@@ -1,6 +1,6 @@
 import type { Messages } from "../i18n"
 import { categorize } from "./categories"
-import { element, icon } from "./dom"
+import { element, icon, linked } from "./dom"
 import { playButton, stopIfHidden } from "./play-button"
 import {
   type Font,
@@ -195,7 +195,7 @@ export class FontBrowser extends HTMLElement {
       [t.id, font.id],
       [t.author, font.author],
       [t.license, font.license],
-      [t.copyright, copyright],
+      [t.copyright, linked(copyright)],
       [t.submitter, file.owner],
       [t.date, this.date(file)],
       [t.packageVersion, `@sf1/soundfonts@${file.packageVersion}`],
