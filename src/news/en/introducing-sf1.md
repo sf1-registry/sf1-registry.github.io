@@ -18,7 +18,7 @@ signal runs in the browser and has its own SoundFont synth. Ten years on, its us
 
 Meanwhile, the community on signal's Discord had started sharing SoundFonts as well as songs, as separate things. MIDI records bank and program numbers, with no standard way to say which SoundFont they refer to. There was still no way to share a MIDI file that would sound the same for the person receiving it.
 
-What makes MIDI wonderful is that anyone, with or without musical training, can look inside a piece and learn from the people who came before them. Art begins with imitation and modification. I wanted the sounds to be part of what gets handed down.
+What makes MIDI wonderful is that anyone can look inside a song and play around with it, changing the instruments or the speed, without knowing anything about music. My own life in music began that way: speeding up and slowing down game music in XG Player, then placing notes in Cherry, a MIDI sequencer, by copying what I saw others do. After that came an electric guitar, friends, a number of CD releases, and music for games. Open source opens up to people through tinkering in the same way. I wanted anyone who opens a MIDI file to be able to start tinkering with the sounds its author chose.
 
 SoundFonts have problems of their own. They typically bundle many instruments into one enormous binary (Fluid R3 is 148 MB), and there is no de facto standard for combining several of them in a single song.
 
