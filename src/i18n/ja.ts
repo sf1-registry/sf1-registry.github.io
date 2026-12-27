@@ -131,6 +131,7 @@ export default {
     edition: "版",
     author: "作者",
     license: "ライセンス",
+    customLicense: "独自ライセンス",
     copyright: "著作権表示",
     submitter: "投稿者",
     date: "追加日",

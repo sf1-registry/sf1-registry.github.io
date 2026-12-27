@@ -18,6 +18,7 @@ export interface Font {
   name: string
   description: string
   author: string
+  /** An SPDX identifier, or "custom" */
   license: string
   /** Oldest first */
   files: FontFile[]

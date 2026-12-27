@@ -131,6 +131,7 @@ export default {
     edition: "Edition",
     author: "Author",
     license: "License",
+    customLicense: "Custom license",
     copyright: "Copyright",
     submitter: "Submitted by",
     date: "Added",

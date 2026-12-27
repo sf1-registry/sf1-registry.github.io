@@ -167,7 +167,7 @@ export class FontBrowser extends HTMLElement {
           this.facts([
             [t.id, font.id],
             [t.author, font.author],
-            [t.license, font.license],
+            [t.license, this.licenseName(font)],
             ...(requests
               ? ([
                   [t.requests, this.number(requestsOf(font, requests))],
@@ -194,7 +194,14 @@ export class FontBrowser extends HTMLElement {
     const facts: [string, string | Node][] = [
       [t.id, font.id],
       [t.author, font.author],
-      [t.license, font.license],
+      [
+        t.license,
+        element(
+          "a",
+          { href: fontFileUrls(file.packageVersion, "LICENSE")[0] ?? "" },
+          this.licenseName(font),
+        ),
+      ],
       [t.copyright, linked(copyright)],
       [t.submitter, file.owner],
       [t.date, this.date(file)],
@@ -408,6 +415,10 @@ export class FontBrowser extends HTMLElement {
       {},
       element("a", { href: this.listPath }, this.texts.back),
     )
+  }
+
+  private licenseName(font: Font) {
+    return font.license === "custom" ? this.texts.customLicense : font.license
   }
 
   private fontPath(font: Font) {
