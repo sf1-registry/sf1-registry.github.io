@@ -83,6 +83,7 @@ export interface Messages {
     edition: string
     author: string
     license: string
+    customLicense: string
     copyright: string
     submitter: string
     date: string

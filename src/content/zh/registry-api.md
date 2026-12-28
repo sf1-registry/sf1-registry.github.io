@@ -46,17 +46,17 @@ description: 如何从 sf1 注册表获取 SoundFont 列表、乐器列表和乐
 }
 ```
 
-| 字段             | 内容                                                        |
-| ---------------- | ----------------------------------------------------------- |
-| `id`             | 在 sf1 中的名称，即引用 `sf1:fluidr3/harp` 中的 `fluidr3`   |
-| `owner`          | 拥有该名称的 GitHub 账号。在 `files` 中则是提交该文件的账号 |
-| `license`        | SPDX 许可证标识符                                           |
-| `files`          | 以这个名称提交的文件，从旧到新排列                          |
-| `sourceSha256`   | 拆分前的 SoundFont 的 SHA-256                               |
-| `isRecommended`  | 注册表维护者推荐该文件时为 `true`。这不是作者的推荐         |
-| `edition`        | 版本名称，可能没有                                          |
-| `acceptedAt`     | 发布时间                                                    |
-| `packageVersion` | 包含这些乐器的 `@sf1/soundfonts` 版本                       |
+| 字段             | 内容                                                                     |
+| ---------------- | ------------------------------------------------------------------------ |
+| `id`             | 在 sf1 中的名称，即引用 `sf1:fluidr3/harp` 中的 `fluidr3`                |
+| `owner`          | 拥有该名称的 GitHub 账号。在 `files` 中则是提交该文件的账号              |
+| `license`        | SPDX 许可证标识符，自定义许可证则为 `custom`。全文见各个包中的 `LICENSE` |
+| `files`          | 以这个名称提交的文件，从旧到新排列                                       |
+| `sourceSha256`   | 拆分前的 SoundFont 的 SHA-256                                            |
+| `isRecommended`  | 注册表维护者推荐该文件时为 `true`。这不是作者的推荐                      |
+| `edition`        | 版本名称，可能没有                                                       |
+| `acceptedAt`     | 发布时间                                                                 |
+| `packageVersion` | 包含这些乐器的 `@sf1/soundfonts` 版本                                    |
 
 `@sf1/soundfonts` 的每个版本只包含一个 SoundFont。最新版本里没有其他 SoundFont，所以请务必使用 `packageVersion` 的值。
 

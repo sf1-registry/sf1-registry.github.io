@@ -50,7 +50,7 @@ For example, the list of SoundFonts is at [https://cdn.jsdelivr.net/npm/@sf1/ind
 | ---------------- | ------------------------------------------------------------------------------------------------- |
 | `id`             | The name in sf1: `fluidr3` in the reference `sf1:fluidr3/harp`                                    |
 | `owner`          | The GitHub account that holds the name. Inside `files`, the account that submitted that file      |
-| `license`        | An SPDX license identifier                                                                        |
+| `license`        | An SPDX license identifier, or `custom`. `LICENSE` in the package of each file has the text       |
 | `files`          | The files submitted under this name, oldest first                                                 |
 | `sourceSha256`   | The SHA-256 of the SoundFont before it was split                                                  |
 | `isRecommended`  | `true` if the maintainers of the registry recommend the file. It is not a statement by its author |

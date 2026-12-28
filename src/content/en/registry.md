@@ -24,7 +24,7 @@ You can also get the lists of SoundFonts and instruments as JSON. See the [Regis
 You can submit a SoundFont, including one made by someone else, if its license lets anyone redistribute modified copies. If it has sounds recorded from games, commercial libraries or hardware, you need permission from the rights holder.
 
 1. Clone the [registry repository](https://github.com/sf1-registry/soundfonts) and install its tools.
-2. Run `pnpm sf1 submit` with the SoundFont, its author and its license. It checks the file and then opens a pull request.
+2. Run `pnpm sf1 submit` with the SoundFont, its author and its license. For a license without a well-known name, pass a file with its full text. The command checks the file and then opens a pull request.
 3. The pull request is checked automatically. If it passes, the SoundFont is published. If not, a comment tells you why.
 
 [CONTRIBUTING.md](https://github.com/sf1-registry/soundfonts/blob/main/CONTRIBUTING.md) has the full command and the conditions.

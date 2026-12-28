@@ -24,7 +24,7 @@ SoundFontや楽器の一覧もJSONで取得できます。アドレスと項目�
 改変したものを誰でも再配布できるライセンスなら、自分が作ったSoundFontでなくても投稿できます。ゲーム、市販の音源、ハードウェアから録った音が入っている場合は、権利者の許可が必要です。
 
 1. [レジストリのリポジトリ](https://github.com/sf1-registry/soundfonts)をクローンし、ツールをインストールします。
-2. SoundFont、作者、ライセンスを指定して`pnpm sf1 submit`を実行します。ファイルの検査が終わると、プルリクエストができます。
+2. SoundFont、作者、ライセンスを指定して`pnpm sf1 submit`を実行します。独自のライセンスは、全文を書いたテキストファイルで渡します。ファイルの検査が終わると、プルリクエストができます。
 3. プルリクエストは自動で検査され、問題がなければSoundFontが公開されます。問題があれば、理由がコメントに書かれます。
 
 コマンドの書き方と投稿の条件は[CONTRIBUTING.md](https://github.com/sf1-registry/soundfonts/blob/main/CONTRIBUTING.md)(英語)にあります。

@@ -127,6 +127,7 @@ export default {
     edition: "版本",
     author: "作者",
     license: "许可证",
+    customLicense: "自定义许可证",
     copyright: "版权声明",
     submitter: "提交者",
     date: "添加日期",

@@ -24,7 +24,7 @@ SoundFont 列表和乐器列表也可以用 JSON 获取。地址和字段见 [Re
 只要许可证允许任何人再分发修改后的版本，就可以提交，即使 SoundFont 是别人制作的。如果其中有录自游戏、商业音源或硬件的声音，则需要权利人的许可。
 
 1. 克隆[注册表仓库](https://github.com/sf1-registry/soundfonts)并安装工具。
-2. 指定 SoundFont、作者和许可证，运行 `pnpm sf1 submit`。它检查文件后会创建拉取请求。
+2. 指定 SoundFont、作者和许可证，运行 `pnpm sf1 submit`。如果是自定义许可证，请提供包含全文的文本文件。它检查文件后会创建拉取请求。
 3. 拉取请求会自动接受检查。通过后，SoundFont 就会发布。如果有问题，评论中会写明原因。
 
 完整的命令和提交条件见 [CONTRIBUTING.md](https://github.com/sf1-registry/soundfonts/blob/main/CONTRIBUTING.md)（英文）。
