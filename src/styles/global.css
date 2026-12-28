@@ -649,6 +649,34 @@ h1 + .note {
   font-size: clamp(1.75rem, 1.3rem + 2vw, 2.5rem);
 }
 
+/* News */
+
+.posts {
+  list-style: none;
+  padding: 0;
+  margin: 2.5rem 0 0;
+  max-width: var(--measure);
+}
+
+.posts li {
+  border-top: 1px solid var(--case);
+  padding: 1.5rem 0;
+}
+
+.posts p {
+  margin: 0.4rem 0 0;
+}
+
+.byline {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.post h1 {
+  max-width: var(--measure);
+  font-size: clamp(1.75rem, 1.3rem + 2vw, 2.5rem);
+}
+
 /* Apps */
 
 .empty {

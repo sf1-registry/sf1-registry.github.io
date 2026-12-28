@@ -1,0 +1,40 @@
+---
+import { getCollection } from "astro:content"
+import { type Locale, messages, pagePath } from "../i18n"
+import { formatDate } from "../i18n/date"
+import Layout from "../layouts/Layout.astro"
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = messages[locale]
+const posts = (await getCollection("news"))
+  .filter((entry) => entry.id.startsWith(`${locale}/`))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+---
+
+<Layout
+  locale={locale}
+  page="news"
+  title={`${t.nav.news} | sf1`}
+  description={t.news.description}
+>
+  <h1>{t.nav.news}</h1>
+  <ul class="posts">
+    {
+      posts.map(({ id, data }) => (
+        <li>
+          <h2>
+            <a href={pagePath(locale, "news", id.slice(locale.length + 1))}>
+              {data.title}
+            </a>
+          </h2>
+          <p class="byline">{formatDate(locale, data.date)}</p>
+          <p>{data.description}</p>
+        </li>
+      ))
+    }
+  </ul>
+</Layout>

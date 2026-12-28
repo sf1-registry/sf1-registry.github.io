@@ -29,6 +29,7 @@ Add a file `apps/<your-app>.json` in a pull request:
 ## Changing a text
 
 - Pages: `src/content/<language>/*.md`
+- News: `src/news/<language>/*.md`. A post has the same file name in every language.
 - Home page, navigation and labels: `src/i18n/<language>.ts`
 
 Change all three languages, or say in the pull request which ones need a translation. The

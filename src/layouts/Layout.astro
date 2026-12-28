@@ -8,21 +8,29 @@ import {
   type PageId,
   pageIds,
   pagePath,
-  type TopicId,
 } from "../i18n"
 import { registryRepository, siteRepository } from "../site"
 
 interface Props {
   locale: Locale
   page: PageId
-  topic?: TopicId | undefined
+  /** The page below `page`, if it is one */
+  child?: string | undefined
+  type?: "website" | "article"
   title: string
   description: string
 }
 
-const { locale, page, topic, title, description } = Astro.props
+const {
+  locale,
+  page,
+  child,
+  title,
+  description,
+  type = "website",
+} = Astro.props
 const t = messages[locale]
-const url = (l: Locale) => new URL(pagePath(l, page, topic), Astro.site)
+const url = (l: Locale) => new URL(pagePath(l, page, child), Astro.site)
 const sections = pageIds.filter((id) => id !== "home")
 ---
 
@@ -35,7 +43,7 @@ const sections = pageIds.filter((id) => id !== "home")
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
     <meta property="og:url" content={url(locale)} />
     <meta property="og:image" content={new URL("/og.png", Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
@@ -58,7 +66,7 @@ const sections = pageIds.filter((id) => id !== "home")
             <a
               href={pagePath(locale, id)}
               aria-current={
-                id !== page ? undefined : topic ? "true" : "page"
+                id !== page ? undefined : child ? "true" : "page"
               }
             >
               {t.nav[id]}
@@ -70,7 +78,7 @@ const sections = pageIds.filter((id) => id !== "home")
         {
           locales.map((l) => (
             <a
-              href={pagePath(l, page, topic)}
+              href={pagePath(l, page, child)}
               lang={messages[l].htmlLang}
               hreflang={messages[l].htmlLang}
               aria-current={l === locale ? "true" : undefined}
